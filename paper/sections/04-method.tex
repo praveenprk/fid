@@ -184,17 +184,82 @@ run.
     % src: calibration/results/weather_periodic.md (rule lines); docs/FINDINGS.md "Finding 5" ("with the pass rule fixed before the run")
   \item \textbf{Re-check scheduling} (Section~\ref{sec:scheduling}). Its
     rule is stated with its results.
-    % src: calibration/results/decisions.md "The rule"; docs/ROADMAP.md "Decision benchmark, 20 October" ("The rule set before running failed")
+    % src: calibration/results/decisions.md "The rule"; plans/2026-10-18-cloud-session.md "Decision benchmark, 20 October" ("The rule set before running failed")
 \end{itemize}
 The rules were recorded in the project's own repository before the runs,
 not in an external registry.
-% src: docs/ROADMAP.md; git history of calibration/decisions.py and calibration/weather_periodic.py
+% src: plans/2026-10-18-cloud-session.md; git history of calibration/decisions.py and calibration/weather_periodic.py
+
+\subsection{Robustness checks}\label{sec:robustness}
+
+The entity bootstrap uses $200$ resamples, the \texttt{robustness.py}
+default, with seed $0$. Entities are drawn with replacement within each
+training and test half, so the train and test sizes are unchanged. Every
+resample repeats the entire analysis: the fits, the held-out Brier scores and the
+paired differences ``with baseline $-$ constant'' and ``declared lifetime
+$-$ constant''. The range runs from the $2.5$th to the $97.5$th percentile:
+for $N$ sorted values, the entries at indices
+$\operatorname{round}(0.025 \times (N - 1))$ and
+$\operatorname{round}(0.975 \times (N - 1))$. With fewer than $20$ held-out
+entities, the output warns that the range understates the uncertainty.
+% src: calibration/fidcal.py bootstrap(), summary_markdown(); calibration/robustness.py (default resamples and seed)
+
+For the forward time split, an observation is \emph{early} when the fact was
+recorded and re-checked before the cutoff (recorded time $+$ lag $<$
+cutoff), and \emph{late} when the fact was recorded at or after the cutoff.
+Observations that straddle the cutoff are counted but not used. Models are
+fitted on the early side and scored on the late side, with the same
+predictors as the entity split. The output lists the lags each side covers,
+so a fit on the early side may be extrapolated to longer lags on the late
+side. An entity may appear on both sides: this split tests change over time,
+not new entities. Table~\ref{tab:cutoffs} gives the cutoffs.
+% src: calibration/fidcal.py Tally.add(), _analyze_time_split(), summary_markdown()
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cutoffs for the forward time split.}
+\label{tab:cutoffs}
+\begin{tabular}{lll}
+\toprule
+Study & Cutoff & Placement \\
+\midrule
+CEOs (Wikidata) & \texttt{2011-01-01} & \\
+Airport weather & \texttt{2024-07-01} & \\
+Ships & \texttt{2023-07-01} &
+  \shortstack[l]{January, March and May early;\\
+  July, September and November late} \\
+Flight legs & \texttt{2024-07-01} & \\
+PyPI & \texttt{2020-01-01} & \\
+Drug labels & \texttt{2014-12-01} &
+  \shortstack[l]{middle of $166$ monthly snapshots,\\
+  \texttt{2008-01} to \texttt{2021-10}} \\
+Grid demand & \texttt{2024-07-01} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src (rows, in order): calibration/wikidata_ceo.py TIME_CUTOFF; calibration/weather_metar.py TIME_CUTOFF; calibration/ships_ais.py TIME_CUTOFF, DAYS; calibration/flights_bts.py TIME_CUTOFF; calibration/pypi_latest.py TIME_CUTOFF; calibration/dailymed_warnings.py TIME_CUTOFF, SNAPSHOTS; calibration/eia_demand.py TIME_CUTOFF
+
+The robustness runner reruns each study and compares every non-interval
+field with the committed results. We cite a range only for a study whose
+rerun matches. Wikidata, the PyPI top-packages list and DailyMed change over
+time, so a rerun may not match.
+% src: calibration/robustness.py compare_results(), write_readme()
+
+For airport weather, grid demand and flights, the cutoff splits one year
+into halves, so the split mixes change over time with season.
+% src: calibration/weather_metar.py YEAR, TIME_CUTOFF; calibration/eia_demand.py YEAR, TIME_CUTOFF; calibration/flights_bts.py YEAR, TIME_CUTOFF
+
+Wikidata end dates for recent CEO changes may not have been entered yet,
+which would make late CEO facts look more stable.
+% src: calibration/wikidata_ceo.py (module docstring, data-quality rules); calibration/README.md "Caveats"
 
 \subsection{What we do not have}
 
-The plan for this paper calls for bootstrap 95\% intervals over entities
-for every headline number, and a time-based split for every dataset. The
-committed results have intervals only for the re-check benchmark, and a
-time split only for the echo tests. Both are listed as limitations in
-Section~\ref{sec:limitations} until they are run.
-% src: paper plan "Gaps to close first"; calibration/results/decisions.md (only file with 95% ranges); calibration/results/weather_periodic.md, eia_demand.md (only time splits)
+The code for both robustness checks exists
+(Section~\ref{sec:robustness}), but their results need a rerun on the
+original downloads, which has not been done. Until then the paper reports no
+intervals or time-split results, except the re-check benchmark's intervals
+and the echo tests' time splits, which are already committed. Both are
+listed as limitations in Section~\ref{sec:limitations}.
+% src: paper plan "Gaps to close first"; calibration/results/decisions.md (only file with 95% ranges); calibration/results/weather_periodic.md, eia_demand.md (only time splits); calibration/fidcal.py bootstrap(), _analyze_time_split(); calibration/robustness.py
