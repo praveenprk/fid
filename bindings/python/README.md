@@ -76,7 +76,9 @@ evaluated_at = as_utc("2026-11-28T12:00:00Z")
 for row in db.execute("SELECT entity, value, source, measured_at FROM facts"):
     artifact = fid.stamp(
         {"entity": row["entity"], "value": row["value"]},
-        source=row["source"], source_class="database", half_life="5.8y",
+        source=row["source"],
+        source_class="database",
+        half_life="5.8y",
         now=as_utc(row["measured_at"]),
     )
     print(fid.check(artifact, 0.7, now=evaluated_at).status)
