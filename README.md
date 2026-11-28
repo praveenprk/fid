@@ -24,12 +24,14 @@ has no name for it, no measurement for it, and no primitive for it.
 
 ## Usage
 
+The command line stamps and checks at the current time. To stamp a fact measured earlier, or check at a fixed time, use the Python package's `now` argument.
+
 ```bash
 # Check fidelity against a threshold (exit codes carry epistemic state)
 fid check patient-record.json --floor 0.70
 
 # Stamp fidelity envelope onto pipeline output
-cat raw.json | transform | fid stamp --source transform.py --noise 0.08 | classify | fid stamp --source classify.py --noise 0.12 > output.json
+cat raw.json | transform | fid stamp --source transform.py --noise 0.08 --half-life 7d | classify | fid stamp --source classify.py --noise 0.12 > output.json
 
 # Inspect the fidelity chain
 fid chain output.json
@@ -142,6 +144,8 @@ cargo install fidmeter        # the fid command
 pip install fidmeter          # import fid
 ```
 
+`pip install fidmeter` gives `import fid` only; the `fid` command needs `cargo install fidmeter` (a Rust toolchain).
+
 Or build from source:
 
 ```bash
@@ -193,6 +197,16 @@ fid.expires_at(artifact, floor=0.7)  # when it falls below the floor
 The Python package calls the same Rust library, so the scores are
 identical. See [bindings/python](bindings/python/README.md).
 
+## JavaScript and other languages
+
+There is no npm package or JavaScript binding. Install the `fid` command
+with `cargo install fidmeter` (see [Install](#install)), then call it from
+your language: `stamp` reads JSON from stdin and writes the stamped artifact
+to stdout, while `check` and `ttl` report through exit codes 0, 1 and 2.
+Alternatively, port the formula against the
+[conformance vectors](conformance/vectors.json); see
+[Porting the formula](#porting-the-formula).
+
 ## Calibrate your own data
 
 `fid calibrate` fits a half-life and baseline from facts that were
@@ -200,6 +214,8 @@ checked again later, and writes the registry `fid stamp --half-lives`
 reads. Input is CSV: `entity`, `correct`, and either `age` (seconds or a
 duration like `30d`) or `observed_at` and `checked_at` (RFC 3339);
 an optional `state` column fits one half-life per state.
+
+Needs the `fid` command (see Install); from Python, use `fid.calibrate`.
 
 ```bash
 $ fid calibrate ledger.csv --type company_ceo > half-lives.yaml
