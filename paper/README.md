@@ -58,9 +58,7 @@ numbers unless the other run is committed).
 
 ## Not yet possible from committed data
 
-- Bootstrap 95% intervals over entities for §4–5 numbers. Only the
-  re-check benchmark (§6) has intervals.
-- Time-based splits beyond the echo tests (weather, grid demand).
+- Bootstrap 95% intervals and forward time splits for §4–5: the code is merged (#96, #103) and §4 describes it; the numbers need a rerun on the original downloads.
 - The second scheduling policy (`fid schedule`): only its development run
   is committed (`decisions_dev.md`), so §6 reports nothing from it.
 
