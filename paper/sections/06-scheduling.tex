@@ -20,7 +20,7 @@ acts on a wrong fact). Six kinds of fact are replayed on the histories of
 Section~\ref{sec:method}: ship positions, airport temperature, airport
 flight category, grid demand, the latest version of a package, and drug
 label warnings.
-% src: calibration/results/decisions.md (title and section headings); plans/2026-10-18-cloud-session.md "Decision benchmark, 20 October"
+% src: calibration/results/decisions.md (title and section headings); docs/ROADMAP.md at f6394dd "Decision benchmark, 20 October" (removed in #100; git show f6394dd:docs/ROADMAP.md)
 
 fid is run, not re-implemented: \texttt{fid calibrate} fits each kind on the
 training half of the entities, and \texttt{fid stamp} and \texttt{fid ttl}
@@ -31,7 +31,7 @@ training half for each re-check budget. Everything is scored on the
 held-out entities. A ratio is fid's re-checks divided by the other
 policy's, for the same held-out staleness; its 95\% range is over 200
 resamples of held-out entities. Below 1, fid needs fewer re-checks.
-% src: plans/2026-10-18-cloud-session.md "Decision benchmark, 20 October"; calibration/results/decisions.md (opening paragraph; "All kinds together")
+% src: docs/ROADMAP.md at f6394dd "Decision benchmark, 20 October" (removed in #100; git show f6394dd:docs/ROADMAP.md); calibration/results/decisions.md (opening paragraph; "All kinds together")
 
 \subsection{The rule and the result}
 
