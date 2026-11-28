@@ -638,6 +638,12 @@
           const fetched = Date.parse(tle.fetched_at);
           return !Number.isFinite(fetched) || nowMs - fetched > TLE_STALE_MS;
         };
+        const objectUnknown = (object, tle, nowMs) => {
+          if (tleUnknown(tle, nowMs)) return true;
+          if (!object.fetched_at) return false;
+          const fetched = Date.parse(object.fetched_at);
+          return !Number.isFinite(fetched) || nowMs - fetched > TLE_STALE_MS;
+        };
         const illustrationSeconds = (speed) => 1 / speed;
         // live-rules:end
 
@@ -791,12 +797,12 @@
           const fetched = tleData && Date.parse(tleData.fetched_at);
           return Number.isFinite(fetched) ? hhmm(new Date(fetched)) : "never";
         };
-        const satelliteUnknown = (c, reason) => {
+        const satelliteUnknown = (c, reason, fetchedAt) => {
           c.regime.textContent = "—";
           c.state.textContent = "UNKNOWN";
           c.state.className = "lv-state unknown";
           c.state.hidden = false;
-          setLabeled(c.age, "Element sets fetched ", tleFetchedAt());
+          setLabeled(c.age, "Element sets fetched ", fetchedAt || tleFetchedAt());
           c.position.textContent = reason;
           c.height.replaceChildren();
           c.illustration.hidden = true;
@@ -812,6 +818,15 @@
             }
             if (tleMissing.has(norad) || !object) {
               satelliteUnknown(c, "no current element set");
+              continue;
+            }
+            if (objectUnknown(object, tleData, nowMs)) {
+              const fetched = Date.parse(object.fetched_at);
+              satelliteUnknown(
+                c,
+                "no current element set",
+                Number.isFinite(fetched) ? hhmm(new Date(fetched)) : "never",
+              );
               continue;
             }
 

@@ -17,7 +17,7 @@ import os
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 OBJECTS = [
     (25544, "ISS"),
@@ -154,20 +154,37 @@ def write_json(path, value):
         output.write("\n")
 
 
-def republish(out, base_url):
-    """Copy a valid published tle.json byte-for-byte; return whether written."""
+STALE_AFTER = timedelta(hours=6)
+
+
+def published(base_url):
+    """Fetch the site's published tle.json; return (parsed value, raw body)."""
     url = base_url.rstrip("/") + "/data/tle.json"
     try:
         status, raw_body, headers = fetch(url)
         body = response_body(raw_body, headers)
         value = json.loads(body) if status == 200 else None
     except Exception:
-        return False
+        return None, None
     if (
         not isinstance(value, dict)
         or "fetched_at" not in value
         or "objects" not in value
     ):
+        return None, None
+    return value, body
+
+
+def previous(base_url):
+    """Return the parsed published tle.json, or None."""
+    value, _ = published(base_url)
+    return value
+
+
+def republish(out, base_url):
+    """Copy a valid published tle.json byte-for-byte; return whether written."""
+    value, body = published(base_url)
+    if value is None:
         return False
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "wb") as output:
@@ -214,6 +231,42 @@ def download():
     return objects, missing
 
 
+def carry_forward(base_url, missing, now):
+    """Carry fresh-enough objects from the published file; return {norad: object}.
+
+    Removes each carried norad from missing. An object is carried with its own
+    fetched_at, or the published file's top-level fetched_at when it has none,
+    and only while that time is no more than six hours before now.
+    """
+    value = previous(base_url)
+    if value is None or not isinstance(value["objects"], list):
+        return {}
+    carried = {}
+    for norad in list(missing):
+        object = next(
+            (
+                obj
+                for obj in value["objects"]
+                if isinstance(obj, dict) and obj.get("norad") == norad
+            ),
+            None,
+        )
+        if object is None:
+            continue
+        fetched_at = object.get("fetched_at", value["fetched_at"])
+        try:
+            age = now - datetime.fromisoformat(fetched_at)
+        except (TypeError, ValueError):
+            continue
+        if age > STALE_AFTER:
+            continue
+        if "fetched_at" not in object:
+            object = {**object, "fetched_at": fetched_at}
+        carried[norad] = object
+        missing.remove(norad)
+    return carried
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out")
@@ -226,17 +279,40 @@ def main(argv=None):
     if args.fetch:
         objects, missing = download()
     if objects:
+        now = datetime.now(timezone.utc)
+        fetched_at = now.isoformat().replace("+00:00", "Z")
+        for object in objects:
+            object["fetched_at"] = fetched_at
+        carried = []
+        if args.fetch and missing:
+            kept = carry_forward(args.base_url, missing, now)
+            if kept:
+                fresh = {object["norad"]: object for object in objects}
+                objects = []
+                for norad, _ in OBJECTS:
+                    if norad in fresh:
+                        objects.append(fresh[norad])
+                    elif norad in kept:
+                        objects.append(kept[norad])
+                        carried.append(norad)
         value = {
-            "fetched_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "fetched_at": fetched_at,
             "source": SOURCE,
             "objects": objects,
             "missing": missing,
+            "carried": carried,
         }
         write_json(args.out, value)
         missing_text = (
             ", ".join(str(number) for number in missing) if missing else "none"
         )
-        print(f"fetched {len(objects)} objects; missing: {missing_text}")
+        carried_text = (
+            ", ".join(str(number) for number in carried) if carried else "none"
+        )
+        print(
+            f"fetched {len(objects)} objects; "
+            f"missing: {missing_text}; carried: {carried_text}"
+        )
     elif republish(args.out, args.base_url):
         print("fallback used")
     else:

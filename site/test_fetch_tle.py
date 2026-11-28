@@ -7,6 +7,7 @@ import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from datetime import datetime, timezone
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
@@ -35,6 +36,10 @@ CSV_SAMPLE = b"""OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATIO
 LANDSAT 8,2013-008A,2026-11-27T14:18:31.464864,14.57119298,.00011804,98.2133,39.6296,93.4255,266.7078,0,U,39084,999,72169,.45313036E-4,.159E-5,0
 """
 BASE_URL = "https://fid.example"
+PUBLISHED_URL = BASE_URL + "/data/tle.json"
+RUN_TIME = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
+PREVIOUS_FETCHED_AT = "2026-11-28T11:00:00Z"
+STALE_FETCHED_AT = "2026-11-28T05:00:00Z"
 
 
 def csv_response(norad, mean_motion=15.5, response_norad=None):
@@ -68,6 +73,41 @@ def requested_norad(url):
     return int(parse_qs(urlparse(url).query)["CATNR"][0])
 
 
+def published_file(fetched_at, own_fetched_at=False):
+    objects = []
+    for norad, name in fetch_tle.OBJECTS:
+        obj = {
+            "norad": norad,
+            "name": name,
+            "regime": "low LEO",
+            "altitude_km": 400.0,
+            "omm": {"NORAD_CAT_ID": norad},
+        }
+        if own_fetched_at:
+            obj["fetched_at"] = fetched_at
+        objects.append(obj)
+    return {
+        "fetched_at": fetched_at,
+        "source": "previous fetch",
+        "objects": objects,
+        "missing": [],
+    }
+
+
+def partial_403(previous):
+    def fake_fetch(url):
+        if url == PUBLISHED_URL:
+            if previous is None:
+                return 503, b"unavailable", {}
+            return 200, json.dumps(previous).encode(), {}
+        norad = requested_norad(url)
+        if norad == fetch_tle.OBJECTS[2][0]:
+            return 403, b"too soon", {}
+        return csv_response(norad)
+
+    return fake_fetch
+
+
 class FetchTleTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -75,12 +115,17 @@ class FetchTleTests(unittest.TestCase):
         self.out = os.path.join(temporary.name, "data", "tle.json")
 
     def run_job(self, arguments, side_effect):
+        stdout = io.StringIO()
         with (
             patch.object(fetch_tle, "fetch", side_effect=side_effect) as fetch_mock,
             patch.object(fetch_tle.time, "sleep") as sleep_mock,
-            redirect_stdout(io.StringIO()),
+            patch.object(fetch_tle, "datetime") as datetime_mock,
+            redirect_stdout(stdout),
         ):
+            datetime_mock.now.return_value = RUN_TIME
+            datetime_mock.fromisoformat.side_effect = datetime.fromisoformat
             code = fetch_tle.main([self.out, BASE_URL, *arguments])
+        self.stdout = stdout.getvalue()
         return code, fetch_mock, sleep_mock
 
     def read_output(self):
@@ -100,7 +145,11 @@ class FetchTleTests(unittest.TestCase):
         )
         self.assertEqual(value["objects"][0]["name"], "ISS")
         self.assertEqual(value["missing"], [])
-        self.assertTrue(value["fetched_at"].endswith("Z"))
+        self.assertEqual(value["carried"], [])
+        self.assertEqual(value["fetched_at"], "2026-11-28T12:00:00Z")
+        self.assertTrue(
+            all(obj["fetched_at"] == value["fetched_at"] for obj in value["objects"])
+        )
         self.assertEqual(fetch_mock.call_count, len(fetch_tle.OBJECTS))
         self.assertEqual(sleep_mock.call_count, len(fetch_tle.OBJECTS) - 1)
 
@@ -108,6 +157,8 @@ class FetchTleTests(unittest.TestCase):
         decayed = fetch_tle.OBJECTS[4][0]
 
         def fake_fetch(url):
+            if url == PUBLISHED_URL:
+                return 503, b"unavailable", {}
             norad = requested_norad(url)
             if norad == decayed:
                 return 200, b"No GP data found", {}
@@ -118,14 +169,17 @@ class FetchTleTests(unittest.TestCase):
         self.assertEqual(code, 0)
         value = self.read_output()
         self.assertEqual(value["missing"], [decayed])
+        self.assertEqual(value["carried"], [])
         self.assertEqual(len(value["objects"]), len(fetch_tle.OBJECTS) - 1)
         self.assertNotIn(decayed, [obj["norad"] for obj in value["objects"]])
-        self.assertEqual(fetch_mock.call_count, len(fetch_tle.OBJECTS))
+        self.assertEqual(fetch_mock.call_count, len(fetch_tle.OBJECTS) + 1)
 
     def test_wrong_norad_catalog_id_is_missing(self):
         wrong = fetch_tle.OBJECTS[1][0]
 
         def fake_fetch(url):
+            if url == PUBLISHED_URL:
+                return 503, b"unavailable", {}
             norad = requested_norad(url)
             return csv_response(
                 norad, response_norad=999999 if norad == wrong else None
@@ -174,6 +228,8 @@ class FetchTleTests(unittest.TestCase):
 
     def test_403_on_third_object_stops_after_exactly_three_fetches(self):
         def fake_fetch(url):
+            if url == PUBLISHED_URL:
+                return 503, b"unavailable", {}
             norad = requested_norad(url)
             if norad == fetch_tle.OBJECTS[2][0]:
                 return 403, b"too soon", {}
@@ -190,8 +246,127 @@ class FetchTleTests(unittest.TestCase):
         self.assertEqual(
             value["missing"], [norad for norad, _ in fetch_tle.OBJECTS[2:]]
         )
-        self.assertEqual(fetch_mock.call_count, 3)
+        self.assertEqual(value["carried"], [])
+        celestrak_urls = [
+            call.args[0]
+            for call in fetch_mock.call_args_list
+            if "celestrak.org" in call.args[0]
+        ]
+        self.assertEqual(len(celestrak_urls), 3)
+        self.assertEqual(fetch_mock.call_count, 4)
         self.assertEqual(sleep_mock.call_count, 2)
+
+    def test_403_carries_each_missing_object_from_the_previous_file(self):
+        previous = published_file(PREVIOUS_FETCHED_AT, own_fetched_at=True)
+        code, fetch_mock, _ = self.run_job(["--fetch"], partial_403(previous))
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(
+            [obj["norad"] for obj in value["objects"]],
+            [norad for norad, _ in fetch_tle.OBJECTS],
+        )
+        self.assertEqual(value["missing"], [])
+        self.assertEqual(
+            value["carried"], [norad for norad, _ in fetch_tle.OBJECTS[2:]]
+        )
+        for obj in value["objects"][:2]:
+            self.assertEqual(obj["fetched_at"], value["fetched_at"])
+        for obj in value["objects"][2:]:
+            self.assertEqual(obj["fetched_at"], PREVIOUS_FETCHED_AT)
+        self.assertEqual(fetch_mock.call_count, 4)
+        self.assertIn("carried: ", self.stdout)
+
+    def test_403_carried_object_without_own_time_uses_the_files(self):
+        previous = published_file(PREVIOUS_FETCHED_AT)
+        code, _, _ = self.run_job(["--fetch"], partial_403(previous))
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(value["missing"], [])
+        self.assertEqual(len(value["carried"]), len(fetch_tle.OBJECTS) - 2)
+        for obj in value["objects"][2:]:
+            self.assertEqual(obj["fetched_at"], PREVIOUS_FETCHED_AT)
+
+    def test_403_carries_nothing_from_a_stale_previous_file(self):
+        previous = published_file(STALE_FETCHED_AT, own_fetched_at=True)
+        code, _, _ = self.run_job(["--fetch"], partial_403(previous))
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(len(value["objects"]), 2)
+        self.assertEqual(
+            value["missing"], [norad for norad, _ in fetch_tle.OBJECTS[2:]]
+        )
+        self.assertEqual(value["carried"], [])
+
+    def test_403_without_a_previous_file_is_the_output_as_today(self):
+        code, fetch_mock, _ = self.run_job(["--fetch"], partial_403(None))
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(len(value["objects"]), 2)
+        self.assertEqual(
+            value["missing"], [norad for norad, _ in fetch_tle.OBJECTS[2:]]
+        )
+        self.assertEqual(value["carried"], [])
+        self.assertEqual(fetch_mock.call_count, 4)
+        self.assertIn("carried: none", self.stdout)
+
+    def test_carried_requests_add_only_the_published_file(self):
+        previous = published_file(PREVIOUS_FETCHED_AT, own_fetched_at=True)
+        _, fetch_mock, _ = self.run_job(["--fetch"], partial_403(previous))
+
+        urls = [call.args[0] for call in fetch_mock.call_args_list]
+        celestrak_urls = [url for url in urls if "celestrak.org" in url]
+        self.assertEqual(
+            celestrak_urls,
+            [
+                fetch_tle.CELESTRAK_URL.format(norad)
+                for norad, _ in fetch_tle.OBJECTS[:3]
+            ],
+        )
+        self.assertEqual(urls[3:], [PUBLISHED_URL])
+
+    def test_no_gp_data_object_is_carried_when_the_previous_file_is_fresh(self):
+        decayed = fetch_tle.OBJECTS[4][0]
+        previous = published_file(PREVIOUS_FETCHED_AT, own_fetched_at=True)
+
+        def fake_fetch(url):
+            if url == PUBLISHED_URL:
+                return 200, json.dumps(previous).encode(), {}
+            norad = requested_norad(url)
+            if norad == decayed:
+                return 200, b"No GP data found", {}
+            return csv_response(norad)
+
+        code, _, _ = self.run_job(["--fetch"], fake_fetch)
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(value["missing"], [])
+        self.assertEqual(value["carried"], [decayed])
+        carried = next(obj for obj in value["objects"] if obj["norad"] == decayed)
+        self.assertEqual(carried["fetched_at"], PREVIOUS_FETCHED_AT)
+
+    def test_no_gp_data_object_stays_missing_when_the_previous_file_is_stale(self):
+        decayed = fetch_tle.OBJECTS[4][0]
+        previous = published_file(STALE_FETCHED_AT, own_fetched_at=True)
+
+        def fake_fetch(url):
+            if url == PUBLISHED_URL:
+                return 200, json.dumps(previous).encode(), {}
+            norad = requested_norad(url)
+            if norad == decayed:
+                return 200, b"No GP data found", {}
+            return csv_response(norad)
+
+        code, _, _ = self.run_job(["--fetch"], fake_fetch)
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(value["missing"], [decayed])
+        self.assertEqual(value["carried"], [])
 
     def test_csv_sample_has_json_compatible_types(self):
         record = fetch_tle.valid_record(fetch_tle.parse_csv(CSV_SAMPLE), 39084)
