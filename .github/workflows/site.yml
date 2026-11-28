@@ -11,6 +11,11 @@ on:
     - cron: "17 6 * * 1" # weekly, Monday 06:17 UTC
     - cron: "7 */2 * * *" # every 2 hours: element sets
   workflow_dispatch:
+    inputs:
+      fetch_tle:
+        description: 'Fetch TLE data'
+        default: 'false'
+        type: boolean
 
 permissions:
   contents: read
@@ -54,6 +59,7 @@ jobs:
       # downloads from CelesTrak (one request per object per update cycle);
       # every other build republishes the published tle.json unchanged.
       - name: Fetch satellite element sets
+        if: github.event_name == 'schedule' || github.event.inputs.fetch_tle == 'true'
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
           FETCH: ${{ github.event.schedule == '7 */2 * * *' && '--fetch' || '' }}
