@@ -202,7 +202,9 @@ identical. See [bindings/python](bindings/python/README.md).
 There is no npm package or JavaScript binding. Install the `fid` command
 with `cargo install fidmeter` (see [Install](#install)), then call it from
 your language: `stamp` reads JSON from stdin and writes the stamped artifact
-to stdout, while `check` and `ttl` report through exit codes 0, 1 and 2.
+to stdout, while `check` and `ttl` report through exit codes 0 (`SIGNAL`),
+1 (`NOISE`) and 2 (`UNKNOWN`), and any command exits 3 (`ERROR`) on an
+operational error such as bad input.
 Alternatively, port the formula against the
 [conformance vectors](conformance/vectors.json); see
 [Porting the formula](#porting-the-formula).
