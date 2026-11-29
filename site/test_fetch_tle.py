@@ -40,6 +40,7 @@ PUBLISHED_URL = BASE_URL + "/data/tle.json"
 RUN_TIME = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
 PREVIOUS_FETCHED_AT = "2026-11-28T11:00:00Z"
 STALE_FETCHED_AT = "2026-11-28T05:00:00Z"
+FUTURE_FETCHED_AT = "2026-11-28T13:00:00Z"
 
 
 def csv_response(norad, mean_motion=15.5, response_norad=None):
@@ -290,6 +291,18 @@ class FetchTleTests(unittest.TestCase):
 
     def test_403_carries_nothing_from_a_stale_previous_file(self):
         previous = published_file(STALE_FETCHED_AT, own_fetched_at=True)
+        code, _, _ = self.run_job(["--fetch"], partial_403(previous))
+
+        self.assertEqual(code, 0)
+        value = self.read_output()
+        self.assertEqual(len(value["objects"]), 2)
+        self.assertEqual(
+            value["missing"], [norad for norad, _ in fetch_tle.OBJECTS[2:]]
+        )
+        self.assertEqual(value["carried"], [])
+
+    def test_403_carries_nothing_from_a_future_timestamped_file(self):
+        previous = published_file(FUTURE_FETCHED_AT, own_fetched_at=True)
         code, _, _ = self.run_job(["--fetch"], partial_403(previous))
 
         self.assertEqual(code, 0)
