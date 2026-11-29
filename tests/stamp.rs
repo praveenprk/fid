@@ -58,6 +58,40 @@ fn stamp_root_wraps_content() {
 
 // spec: stamping, cli
 #[test]
+fn stamp_can_record_an_earlier_measurement() {
+    let measured = (chrono::Utc::now() - chrono::Duration::days(400))
+        .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let out = fid(
+        &[
+            "stamp",
+            "--source",
+            "db",
+            "--source-class",
+            "database",
+            "--half-life",
+            "30d",
+            "--measured-at",
+            &measured,
+        ],
+        "{}",
+    );
+    let v = stdout_json(&out);
+    assert_eq!(v["fid"]["measured_at"], measured);
+}
+
+// spec: cli
+#[test]
+fn stamp_rejects_invalid_or_future_measurement_time() {
+    for measured in ["not-a-time", "2999-01-01T00:00:00Z"] {
+        let out = fid(&["stamp", "--source", "x", "--measured-at", measured], "{}");
+        assert_eq!(out.status.code(), Some(3));
+        assert!(out.stdout.is_empty());
+        assert!(!out.stderr.is_empty());
+    }
+}
+
+// spec: stamping, cli
+#[test]
 fn stamp_pipeline_composes() {
     let first = fid(
         &[

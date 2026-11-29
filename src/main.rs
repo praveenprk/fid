@@ -1,6 +1,6 @@
 use std::io::Read;
 
-use chrono::Utc;
+use chrono::{DateTime, Utc};
 use clap::{Args, Parser, Subcommand};
 use fid::check::{assess, report};
 use fid::envelope::{FidStatus, Read as Artifact, SourceClass, Stamped};
@@ -83,6 +83,10 @@ struct StampArgs {
     /// Derived-from: path to the upstream fid-stamped artifact
     #[arg(long)]
     derived_from: Option<String>,
+
+    /// When the fact was measured (RFC 3339); defaults to now
+    #[arg(long)]
+    measured_at: Option<String>,
 }
 
 // Parsed once per run, so the size gap between variants costs nothing.
@@ -97,6 +101,10 @@ enum Commands {
         /// Fidelity floor — exit 0 if above, exit 1 if below
         #[arg(long, default_value = "0.50")]
         floor: f64,
+
+        /// Assess fidelity at this RFC 3339 time instead of now
+        #[arg(long)]
+        at: Option<String>,
     },
 
     /// Stamp a fidelity envelope onto stdin content
@@ -122,6 +130,10 @@ enum Commands {
         /// Fidelity floor
         #[arg(long, default_value = "0.50")]
         floor: f64,
+
+        /// Assess fidelity at this RFC 3339 time instead of now
+        #[arg(long)]
+        at: Option<String>,
     },
 
     /// When to re-check a stamped fact so a re-check budget is spent well
@@ -209,7 +221,7 @@ fn main() {
     });
 
     match cli.command {
-        Commands::Check { path, floor } => match run_check(&path, floor) {
+        Commands::Check { path, floor, at } => match run_check(&path, floor, at.as_deref()) {
             Ok(code) => std::process::exit(code),
             Err(e) => {
                 eprintln!("fid check: {}", e);
@@ -228,7 +240,7 @@ fn main() {
                 std::process::exit(EXIT_ERROR);
             }
         }
-        Commands::Ttl { path, floor } => match run_ttl(&path, floor) {
+        Commands::Ttl { path, floor, at } => match run_ttl(&path, floor, at.as_deref()) {
             Ok(code) => std::process::exit(code),
             Err(e) => {
                 eprintln!("fid ttl: {}", e);
@@ -361,7 +373,11 @@ fn run_stamp(args: StampArgs) -> Result<(), String> {
         condition: args.condition,
         derived_from,
     };
-    let out = stamp(&input, &opts, upstream_file, Utc::now())?;
+    let measured_at = match args.measured_at.as_deref() {
+        Some(s) => parse_not_future(s, "--measured-at")?,
+        None => Utc::now(),
+    };
+    let out = stamp(&input, &opts, upstream_file, measured_at)?;
 
     for warning in &out.warnings {
         eprintln!("fid stamp: warning: {}", warning);
@@ -403,12 +419,29 @@ fn understood(read: Artifact, prints_result: bool) -> Option<Stamped> {
 }
 
 /// Read a stamped artifact, assess it, report to stderr, return the exit code.
-fn run_check(path: &str, floor: f64) -> Result<i32, String> {
+fn parse_not_future(value: &str, option: &str) -> Result<DateTime<Utc>, String> {
+    let parsed = DateTime::parse_from_rfc3339(value)
+        .map_err(|_| format!("{} must be an RFC 3339 timestamp", option))?
+        .with_timezone(&Utc);
+    if parsed > Utc::now() {
+        return Err(format!("{} cannot be in the future", option));
+    }
+    Ok(parsed)
+}
+
+fn run_check(path: &str, floor: f64, at: Option<&str>) -> Result<i32, String> {
     fid::registry::check_unit(floor, "floor")?;
     let Some(stamped) = understood(read_stamped(path)?, false) else {
         return Ok(FidStatus::Unknown.exit_code());
     };
-    let result = assess(&stamped, floor, Utc::now())?;
+    let now = at
+        .map(|s| parse_not_future(s, "--at"))
+        .transpose()?
+        .unwrap_or_else(Utc::now);
+    if now < stamped.fid.measured_at {
+        return Err("--at cannot be before measured_at".to_string());
+    }
+    let result = assess(&stamped, floor, now)?;
     eprintln!("{}", report(&stamped, &result));
     Ok(result.assessment.status.exit_code())
 }
@@ -523,12 +556,18 @@ fn run_schedule(
 }
 
 /// Print when a stamped fact falls below the floor; exit code as `check`.
-fn run_ttl(path: &str, floor: f64) -> Result<i32, String> {
+fn run_ttl(path: &str, floor: f64, at: Option<&str>) -> Result<i32, String> {
     fid::registry::check_unit(floor, "floor")?;
     let Some(stamped) = understood(read_stamped(path)?, true) else {
         return Ok(FidStatus::Unknown.exit_code());
     };
-    let now = Utc::now();
+    let now = at
+        .map(|s| parse_not_future(s, "--at"))
+        .transpose()?
+        .unwrap_or_else(Utc::now);
+    if now < stamped.fid.measured_at {
+        return Err("--at cannot be before measured_at".to_string());
+    }
     let result = assess(&stamped, floor, now)?;
     let expiry = stamped.fid.expires_at(floor)?;
     match expiry {
