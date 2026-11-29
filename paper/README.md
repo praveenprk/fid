@@ -62,6 +62,21 @@ numbers unless the other run is committed).
 - The second scheduling policy (`fid schedule`): only its development run
   is committed (`decisions_dev.md`), so §6 reports nothing from it.
 
+## Frozen data checksums
+
+`data-checksums.txt` holds the SHA-256 of every file under
+`calibration/results/`, plus `docs/FINDINGS.md`, `calibration/README.md`,
+and the calibration scripts the paper cites (`fidcal.py`, `decisions.py`,
+`robustness.py`), as of 2026-11-29 at main 6ca0bfa. Every number in
+the paper traces to a file listed there. Re-verify from the repository
+root:
+
+    shasum -a 256 -c paper/data-checksums.txt
+
+A changed hash means the data moved since the checksums were frozen:
+re-check the number the section cites, or update the checksums and say so
+in the change.
+
 ## Building
 
 Not built yet: no LaTeX toolchain was available when this was drafted,
