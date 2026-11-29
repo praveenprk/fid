@@ -109,6 +109,9 @@ Code does : The eng-principles audit (report 2026-11-22T23:29Z, issue #30) fails
 Severity  : MEDIUM (ENG-DEC-013 c: our rule, no behaviour change). Proposed; PK confirms.
 Impact    : A user of the fidmeter crate reads the source, not the docs, to learn a field's unit or meaning (e.g. whether a half-life is in seconds, or what a missing baseline means).
 Fix       : src/lib.rs gains a crate doc and `#![warn(missing_docs)]`; the 98 items gain doc comments. The `lint` job runs clippy with `-D warnings`, so a new undocumented public item fails CI.
+When      : 2026-11-25
+Status    : RESOLVED — 2026-11-25, e1882ed (#33)
+Anchor    : ENG-DEC-011
 
 ### V-ENG-008-02
 SPEC says : ENG-STD-008 §2 — check `dependabot`: "Automated dependency updates" (SHOULD; severity HIGH by OpenSSF Scorecard Dependency-Update-Tool, ENG-DEC-013). ENG-DEC-015: a failing HIGH check is fixed or registered as a violation.
@@ -116,6 +119,9 @@ Code does : The eng-principles audit (report 2026-11-22T23:29Z, issue #30) fails
 Severity  : HIGH (OpenSSF Scorecard: Dependency-Update-Tool, High; ENG-DEC-013 a). Proposed; PK confirms.
 Impact    : A fixed version of a Rust crate, the maturin build backend or a pinned action reaches fid only if someone notices it by hand. `cargo audit` (CI job `supply-chain`) reports known advisories but proposes no update.
 Fix       : .github/dependabot.yml proposes weekly updates for cargo (/ and /bindings/python), pip (/bindings/python, the build requirements in pyproject.toml), npm (/, the CI lint tools of #34) and github-actions. Updates arrive as pull requests into `main`; PK merges them (security-related).
+When      : 2026-11-25
+Status    : RESOLVED — 2026-11-25, f5ccafc (#31)
+Anchor    : ENG-DEC-011
 
 ### V-ENG-004-02
 SPEC says : ENG-STD-004 §6.1 — "Each project MUST pin one formatter and one linter per language and run them in CI." ENG-DEC-015 (Q-003): code is any executable text, inline `<script>` included; the audit's `fmt_lint` check asks for a formatter and a linter for each language found.
