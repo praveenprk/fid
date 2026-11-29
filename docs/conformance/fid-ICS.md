@@ -11,10 +11,11 @@ and CI fails if it is stale (DECISION-001: one fact, one register). Not to
 be confused with `conformance/` at the repository root, which holds the
 test vectors (DECISION-004).
 
-Date of last update: 2026-11-17
-Baseline: main 99ff3c6 (#18); code unchanged since c3768e1 (#7). CI on c3768e1: success. `cargo test`: 230
-passed, 0 failed, 2 ignored (unit 181, integration 8 + 16 + 14 + 11),
-2026-11-16. spec/traceability.py: 31 sections traced.
+Date of last update: 2026-11-29
+Baseline: main 6ca0bfa, the tip of `main` this change started from; this
+change is docs only. `cargo test` at 6ca0bfa: 241 passed, 0 failed, 2 ignored
+(unit 183, integration 8 + 17 + 22 + 11), 2026-11-29, a local run; Linux is the
+reference (CONTRIBUTING.md). spec/traceability.py: 31 sections traced.
 
 ## fid's specification
 
