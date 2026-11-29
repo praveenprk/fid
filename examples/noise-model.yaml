@@ -30,7 +30,9 @@ flight_leg:
 
 # See calibration/README.md (ai_noise.py: 200 generated company documents
 # with known facts and traps, Claude Opus 5.5 at default effort, hard corpus).
-# Every error measured was a field left out; none was a wrong value.
+# Every error measured was a field left out; none was a wrong value
+# (recorded in docs/ROADMAP.md at commit f6394dd, removed in #100; the
+# per-error classification is not in the committed results).
 
 llm_extract:  0.001   # 0 errors in 4,800 field checks (Opus and Haiku 5.5); 0.001 is the 95% upper bound
 llm_summarize:
