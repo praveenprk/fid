@@ -236,7 +236,8 @@ def carry_forward(base_url, missing, now):
 
     Removes each carried norad from missing. An object is carried with its own
     fetched_at, or the published file's top-level fetched_at when it has none,
-    and only while that time is no more than six hours before now.
+    and only while that time is no more than six hours before now and not
+    after it.
     """
     value = previous(base_url)
     if value is None or not isinstance(value["objects"], list):
@@ -258,7 +259,7 @@ def carry_forward(base_url, missing, now):
             age = now - datetime.fromisoformat(fetched_at)
         except (TypeError, ValueError):
             continue
-        if age > STALE_AFTER:
+        if age < timedelta(0) or age > STALE_AFTER:
             continue
         if "fetched_at" not in object:
             object = {**object, "fetched_at": fetched_at}
