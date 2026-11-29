@@ -155,16 +155,22 @@ For Python, the script copies the fact fields into a content dictionary, calls
 `fid.stamp` with the documented source class and half-life, serializes the
 returned dictionary, and updates `artifact_json`. For an existing SQLite fact,
 it passes `measured_at` as stamp's `now`; the fixed meta timestamp is reserved
-for checking. That mapping is an inference about `now`, not an explained
-SQLite example in the README (finding 1).
+for checking. That mapping is now the README's documented use: README
+line 27 and bindings/python/README.md's "Existing records" example,
+which stamps with `now=as_utc(row["measured_at"])` and checks with
+`now=evaluated_at` (finding 1's suggested fix, applied in #106).
 
 For JavaScript, the root README demonstrates stdin stamping and
-`--source-class`, but its registry example has `--half-lives`, not a literal
-half-life option. The script infers `--half-life 5.8y` or `--half-life 3m` from
-the Python argument name, and `--now <measured_at>` from the Python signature.
-It writes stdout through `JSON.parse` before storing it, so malformed artifact
-output becomes a step error. Neither inferred CLI option could be checked
-offline (finding 2).
+`--source-class`, and its transform example stamps with a literal
+`--half-life 7d` (line 34). The script infers `--half-life 5.8y` or
+`--half-life 3m`, which matches the documented flag
+(`fid stamp --half-life`; src/main.rs `StampArgs`). It also infers
+`--now <measured_at>` from the Python signature; that flag does not
+exist. `fid stamp` always stamps at the current time (src/main.rs
+line 364), as README line 27 says, so if the CLI route runs, STEP 1
+fails on the unknown `--now` argument instead of stamping the stored
+time. It writes stdout through `JSON.parse` before storing it, so
+malformed artifact output becomes a step error (finding 2).
 
 ### STEP 2: check status and expiry
 
@@ -183,9 +189,10 @@ prints the enum status and ISO expiry (or `never`). It supplies the fixed meta
 value through check's documented `now` keyword. The JavaScript route writes
 each artifact to a temporary JSON file because the documented CLI takes a file
 path, accepts 0/1/2 as epistemic results rather than process failures, and runs
-`ttl` for the absolute expiry. A fixed historical check also needs a CLI
-evaluation time; the script infers `check --now`, which the CLI README does not
-show (finding 3).
+`ttl` for the absolute expiry. A fixed historical check has no CLI route:
+`fid check` always evaluates at the current time (src/main.rs line 411),
+as README line 27 says, so the script's inferred `check --now` does not
+exist and would fail the step if the CLI route ran (finding 3).
 
 ### STEP 3: export and calibrate the re-checks
 
@@ -270,8 +277,10 @@ runtime outcome was not measured.
 ## Findings so far
 
 These findings come only from the static walkthrough. “Observed offline” marks
-a documentation or given-registry observation; “not checkable offline” marks
-an inferred interface whose runtime acceptance cannot be tested here.
+a documentation or given-registry observation. Two findings were corrected on
+2026-11-29 against the committed source, when the CLI turned out to have no
+time option and the README fixes for findings 1, 4, 5 and 6 had landed in
+#106.
 
 1. **The timestamp needed to stamp an existing database fact is not explained.**
    README line: `bindings/python/README.md` line 62 lists `now` in `stamp(...)`
@@ -279,25 +288,35 @@ an inferred interface whose runtime acceptance cannot be tested here.
    pass `measured_at` to stamp and the fixed meta time to check, explicitly as
    an inference. Suggested fix: add an SQLite-style example stating that an
    existing observation's `measured_at` is supplied as stamp's `now` while
-   check's `now` is the evaluation time. Status: **observed offline**.
+   check's `now` is the evaluation time. The fix is applied in #106:
+   README line 27 and bindings/python/README.md's "Existing records"
+   example. Status: **observed offline**.
 
-2. **The README does not document literal half-life or observation-time flags
-   for CLI stamping.** README line: root `README.md` lines 38–39 show
-   `fid stamp ... --half-lives half-lives.yaml --type vessel_position`, while
-   the literal `half_life` and `now` names appear only in the Python API.
-   Resolution: infer kebab-case `--half-life` and `--now`, and leave any CLI
-   rejection as the step's error. Suggested fix: add a complete CLI example
-   that stamps an old JSON record with a literal half-life and observation
-   timestamp. Status: **not checkable offline**.
+2. **The README does not document a way to stamp an old fact from the
+   command line.** Corrected 2026-11-29 against the committed source. The
+   literal half-life flag exists and is documented: README line 34 shows
+   `--half-life 7d`, and src/main.rs `StampArgs` defines it. Half of the
+   original finding was wrong. But there is no observation-time flag:
+   `fid stamp` always stamps at the current time (src/main.rs line 364),
+   and README line 27 says so. The only documented way to stamp an old
+   fact is the Python `stamp(..., now=...)` argument. Resolution: the
+   script's inferred `--now` cannot work; if the CLI route runs, STEP 1
+   fails on the unknown argument. Suggested fix: none for the README. A
+   command-line time option would change what fid does, so it would need
+   a draft section first (AGENTS.md, Order of work); this report does not
+   decide that. Status: corrected against the source, 2026-11-29.
 
-3. **The README does not say how to make CLI checking use a fixed evaluation
-   time.** README line: root `README.md` line 29 shows
-   `fid check patient-record.json --floor 0.70`, whereas
-   `bindings/python/README.md` line 63 includes `check(stamped, floor, *, now)`.
-   Resolution: infer `fid check ... --now 2026-11-28T12:00:00Z`; `ttl` needs no
-   such flag because it reports the artifact's absolute expiry. Suggested fix:
-   document check's evaluation-time option beside the exit-code example.
-   Status: **not checkable offline**.
+3. **The CLI has no way to check at a fixed evaluation time.** Corrected
+   2026-11-29 against the committed source. The original finding assumed
+   a `--now` option might exist and only the README lacked it. It does
+   not exist: `fid check` always evaluates at the current time
+   (src/main.rs line 411), and README line 27 says so and points to the
+   Python package's `now` argument (`bindings/python/README.md`,
+   `check(stamped, floor, *, now)`). Resolution: the script's inferred
+   `check --now` cannot work; if the CLI route runs, STEP 2 fails on the
+   unknown argument. Suggested fix: none for the README. A command-line
+   time option would need a draft section first (AGENTS.md, Order of
+   work); this report does not decide that. Status: corrected against the source, 2026-11-29.
 
 4. **Structured access to calibrated half-life and baseline is not documented.**
    README line: `bindings/python/README.md` line 70 says each entry in
@@ -305,8 +324,9 @@ an inferred interface whose runtime acceptance cannot be tested here.
    attribute; root `README.md` lines 205–208 show those values only in report
    text. Resolution: parse the illustrated report line rather than guess object
    internals. Suggested fix: document stable fit attributes for half-life and
-   baseline, including their units and baseline-omission behavior. Status:
-   **observed offline**.
+   baseline, including their units and baseline-omission behavior. The fix is applied in #106:
+   bindings/python/README.md documents `cal.fits[0]["half_life_seconds"]`,
+   `cal.fits[0]["baseline"]` and `cal.fits[0]["state"]`. Status: **observed offline**.
 
 5. **The pip-only Python route cannot perform the README's CLI calibration.**
    README line: root `README.md` lines 141–143 assign the command to
@@ -315,7 +335,10 @@ an inferred interface whose runtime acceptance cannot be tested here.
    Resolution: detect the command, log `CLI calibrate skipped: no fid command
    on PATH`, and retain the Python-function result. Suggested fix: put a short
    prerequisite note beside the calibration example saying that the CLI needs
-   the separate Cargo installation. Status: **observed offline**.
+   the separate Cargo installation. The fix is applied in #106: README
+   says "`pip install fidmeter` gives `import fid` only; the `fid`
+   command needs `cargo install fidmeter` (a Rust toolchain)."
+   Status: **observed offline**.
 
 6. **There is no documented JavaScript onboarding path when only public
    language packages are considered.** README line: root `README.md` lines
@@ -325,4 +348,5 @@ an inferred interface whose runtime acceptance cannot be tested here.
    print the npm discovery commands, probe the CLI, and record STEP 0 rather
    than emulate fid in JavaScript. Suggested fix: add a JavaScript note stating
    that no binding or npm package exists and that the CLI from Cargo is
-   required. Status: **observed offline**.
+   required. The fix is applied in #106: README's "JavaScript and other
+   languages" section. Status: **observed offline**.
