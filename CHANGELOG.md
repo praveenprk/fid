@@ -8,6 +8,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before
 
 ## [Unreleased]
 
+### Added
+- `fid stamp --measured-at` records an earlier measurement time, and
+  `fid check` / `fid ttl --at` assess fidelity at a fixed time. Both options
+  accept RFC 3339 timestamps no later than now.
+
 ### Fixed
 - With an echo, the time to floor is "never" when no crossing occurs within
   10,000 periods of measurement, as the draft says. Before, the search ran

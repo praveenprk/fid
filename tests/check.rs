@@ -131,6 +131,65 @@ fn check_stale_artifact_decays_to_noise() {
     assert!(check(&path, "0.20").status.success());
 }
 
+// spec: cli, check
+#[test]
+fn check_and_ttl_accept_a_fixed_assessment_time() {
+    let measured = (chrono::Utc::now() - chrono::Duration::days(400))
+        .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let artifact = stamped(&[
+        "--source",
+        "db",
+        "--source-class",
+        "database",
+        "--half-life",
+        "30d",
+        "--measured-at",
+        &measured,
+    ]);
+    let at = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let out = fid(&["check", "-", "--floor", "0.5", "--at", &at], &artifact);
+    assert_eq!(out.status.code(), Some(1), "{}", stderr(&out));
+    assert!(stderr(&out).starts_with("NOISE"));
+
+    let long = stamped(&[
+        "--source",
+        "db",
+        "--source-class",
+        "database",
+        "--half-life",
+        "400d",
+        "--measured-at",
+        &measured,
+    ]);
+    let out = fid(&["check", "-", "--floor", "0.4", "--at", &at], &long);
+    assert_eq!(out.status.code(), Some(0), "{}", stderr(&out));
+    assert!(stderr(&out).contains("fidelity 0.450"));
+
+    let out = fid(&["ttl", "-", "--floor", "0.5", "--at", &at], &long);
+    assert!(matches!(out.status.code(), Some(0 | 1)), "{}", stderr(&out));
+    let before = (chrono::DateTime::parse_from_rfc3339(&measured).unwrap()
+        - chrono::Duration::seconds(1))
+    .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    for command in ["check", "ttl"] {
+        let out = fid(&[command, "-", "--at", &before], &long);
+        assert_eq!(out.status.code(), Some(3), "{}", stderr(&out));
+        assert!(stderr(&out).contains("before measured_at"));
+    }
+}
+
+// spec: cli
+#[test]
+fn check_and_ttl_reject_invalid_or_future_assessment_times() {
+    let artifact = stamped(&["--source", "db", "--source-class", "database"]);
+    for at in ["nope", "2999-01-01T00:00:00Z"] {
+        for command in ["check", "ttl"] {
+            let out = fid(&[command, "-", "--at", at], &artifact);
+            assert_eq!(out.status.code(), Some(3));
+            assert!(!out.stderr.is_empty());
+        }
+    }
+}
+
 // spec: cli, check, source-classes
 #[test]
 fn check_unknown_source_is_unknown() {

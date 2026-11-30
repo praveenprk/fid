@@ -454,6 +454,10 @@ A root stamp creates a new envelope: `measured_at` is the stamp time,
 `transforms` is empty unless the stamp records noise above 0 or a
 condition, in which case it holds one step.
 
+A writer MAY accept an explicit `measured_at` timestamp when stamping a
+fact measured earlier. It MUST be an RFC 3339 timestamp no later than
+the current time; otherwise stamping MUST return ERROR.
+
 A derived stamp (over a stamped artifact) MUST keep `source_class`,
 `source_id`, `source_fidelity` and `measured_at` from upstream, MUST
 append exactly one transform step, and MAY replace `half_life`,
@@ -738,13 +742,18 @@ standard error, so that output can be piped.
 
 | Command | Standard output | Exit |
 |---|---|---|
-| `fid stamp` | stamped artifact | 0, or 3 |
-| `fid check FILE --floor F` | nothing | {{check}} |
-| `fid ttl FILE --floor F` | expires_at, `never` or `unknown` | as check at F |
+| `fid stamp [--measured-at RFC3339]` | stamped artifact | 0, or 3 |
+| `fid check FILE --floor F [--at RFC3339]` | nothing | {{check}} |
+| `fid ttl FILE --floor F [--at RFC3339]` | expires_at, `never` or `unknown` | as check at F |
 | `fid schedule FILE (--price P \| --staleness S) [--floor F]` | re-check time, `never` or `unknown` | as check at F, or at 0.5 |
 | `fid chain FILE [--floor F]` | one line per contribution | 0, or 3 |
 | `fid calibrate CSV --type T` | registry YAML; nothing on refusal | 0; 2 on refusal; 3 on error |
 | `fid drift CSV --type T --half-lives R` | `current`, `drifted` or `unknown` | 0/1/2, or 3 |
+
+`--at` selects the time for the check or TTL assessment. It MUST be an
+RFC 3339 timestamp no later than the current time and no earlier than
+`measured_at`; otherwise the command MUST return ERROR. Without these
+options, commands use the current time.
 
 # Conformance {#conformance}
 

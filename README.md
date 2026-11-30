@@ -24,11 +24,15 @@ has no name for it, no measurement for it, and no primitive for it.
 
 ## Usage
 
-The command line stamps and checks at the current time. To stamp a fact measured earlier, or check at a fixed time, use the Python package's `now` argument.
+The command line uses the current time by default. Use `--measured-at` to stamp a fact measured earlier, or `--at` to check or inspect its TTL at a fixed time:
 
 ```bash
 # Check fidelity against a threshold (exit codes carry epistemic state)
 fid check patient-record.json --floor 0.70
+fid check patient-record.json --floor 0.70 --at 2026-11-30T12:00:00Z
+
+# Stamp a fact measured earlier (RFC 3339; cannot be in the future)
+cat record.json | fid stamp --source crm --half-life 30d --measured-at 2025-10-26T12:00:00Z > stamped.json
 
 # Stamp fidelity envelope onto pipeline output
 cat raw.json | transform | fid stamp --source transform.py --noise 0.08 --half-life 7d | classify | fid stamp --source classify.py --noise 0.12 > output.json
@@ -44,6 +48,7 @@ cat leg.json | fid stamp --source leg-3 \
 
 # When does this fact fall below the floor? (a TTL derived from measured decay)
 fid ttl record.json --floor 0.70      # prints expires_at, or "never"
+fid ttl record.json --floor 0.70 --at 2026-11-30T12:00:00Z
 
 # Measure your own half-lives from facts you re-checked, instead of guessing
 fid calibrate ledger.csv --type policy_claim > half-lives.yaml
