@@ -79,6 +79,24 @@ fn stamp_can_record_an_earlier_measurement() {
     assert_eq!(v["fid"]["measured_at"], measured);
 }
 
+// spec: stamping, cli
+#[test]
+fn stamp_rejects_measured_at_with_upstream() {
+    let upstream = fid(&["stamp", "--source", "db"], "{}");
+    let measured = (chrono::Utc::now() - chrono::Duration::days(1))
+        .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let out = fid(
+        &["stamp", "--source", "transform", "--measured-at", &measured],
+        &String::from_utf8(upstream.stdout).unwrap(),
+    );
+
+    assert_eq!(out.status.code(), Some(3));
+    assert!(out.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&out.stderr).contains(
+        "--measured-at applies only to a root stamp; a derived stamp inherits measured_at from upstream"
+    ));
+}
+
 // spec: cli
 #[test]
 fn stamp_rejects_invalid_or_future_measurement_time() {

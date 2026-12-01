@@ -171,6 +171,8 @@ line 364), as README line 27 says, so if the CLI route runs, STEP 1
 fails on the unknown `--now` argument instead of stamping the stored
 time. It writes stdout through `JSON.parse` before storing it, so
 malformed artifact output becomes a step error (finding 2).
+Update 2026-12-01: fid #123 adds `fid stamp --measured-at` (root
+stamps only) and `--at` for `fid check` and `fid ttl`.
 
 ### STEP 2: check status and expiry
 
@@ -193,6 +195,8 @@ path, accepts 0/1/2 as epistemic results rather than process failures, and runs
 `fid check` always evaluates at the current time (src/main.rs line 411),
 as README line 27 says, so the script's inferred `check --now` does not
 exist and would fail the step if the CLI route ran (finding 3).
+Update 2026-12-01: fid #123 adds `fid stamp --measured-at` (root
+stamps only) and `--at` for `fid check` and `fid ttl`.
 
 ### STEP 3: export and calibrate the re-checks
 
@@ -305,6 +309,8 @@ time option and the README fixes for findings 1, 4, 5 and 6 had landed in
    command-line time option would change what fid does, so it would need
    a draft section first (AGENTS.md, Order of work); this report does not
    decide that. Status: corrected against the source, 2026-11-29.
+    Update 2026-12-01: fid #123 adds `fid stamp --measured-at` (root
+    stamps only) and `--at` for `fid check` and `fid ttl`.
 
 3. **The CLI has no way to check at a fixed evaluation time.** Corrected
    2026-11-29 against the committed source. The original finding assumed
@@ -317,6 +323,8 @@ time option and the README fixes for findings 1, 4, 5 and 6 had landed in
    unknown argument. Suggested fix: none for the README. A command-line
    time option would need a draft section first (AGENTS.md, Order of
    work); this report does not decide that. Status: corrected against the source, 2026-11-29.
+    Update 2026-12-01: fid #123 adds `fid stamp --measured-at` (root
+    stamps only) and `--at` for `fid check` and `fid ttl`.
 
 4. **Structured access to calibrated half-life and baseline is not documented.**
    README line: `bindings/python/README.md` line 70 says each entry in

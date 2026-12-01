@@ -456,7 +456,9 @@ condition, in which case it holds one step.
 
 A writer MAY accept an explicit `measured_at` timestamp when stamping a
 fact measured earlier. It MUST be an RFC 3339 timestamp no later than
-the current time; otherwise stamping MUST return ERROR.
+the current time; otherwise stamping MUST return ERROR. An explicit
+`measured_at` timestamp is accepted only for a root stamp. A derived stamp
+given an explicit timestamp MUST return ERROR.
 
 A derived stamp (over a stamped artifact) MUST keep `source_class`,
 `source_id`, `source_fidelity` and `measured_at` from upstream, MUST
