@@ -1,5 +1,11 @@
 //! Check the frozen data checksums the paper cites (#118): every `<sha256>  <path>`
 //! line of `paper/data-checksums.txt` must still match the file it names.
+//!
+//! The check only means something in the repository. The published crate ships
+//! `tests/**` but not the frozen data, so this test skips itself there, with a
+//! note on stderr, rather than failing for a tree that cannot hold the data.
+//! When the checksums are present, the check is strict: a missing or changed
+//! data file fails the test.
 
 use std::path::Path;
 
@@ -8,8 +14,12 @@ use sha2::{Digest, Sha256};
 #[test]
 fn paper_data_checksums_still_match() {
     let root = env!("CARGO_MANIFEST_DIR");
-    let list = std::fs::read_to_string(Path::new(root).join("paper/data-checksums.txt"))
-        .expect("cannot read paper/data-checksums.txt");
+    let list_path = Path::new(root).join("paper/data-checksums.txt");
+    if !list_path.is_file() {
+        eprintln!("skipped: paper/ is not in this source tree (published crate)");
+        return;
+    }
+    let list = std::fs::read_to_string(&list_path).expect("cannot read paper/data-checksums.txt");
 
     let mut checked = 0;
     let mut failures = Vec::new();
