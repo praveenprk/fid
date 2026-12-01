@@ -73,6 +73,9 @@ root:
 
     shasum -a 256 -c paper/data-checksums.txt
 
+`cargo test` runs this same check (`tests/paper_checksums.rs`), so the
+data cannot drift without a failing test.
+
 A changed hash means the data moved since the checksums were frozen:
 re-check the number the section cites, or update the checksums and say so
 in the change.
