@@ -11,7 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before
 ### Added
 - `fid stamp --measured-at` records an earlier measurement time, and
   `fid check` / `fid ttl --at` assess fidelity at a fixed time. Both options
-  accept RFC 3339 timestamps no later than now.
+  accept RFC 3339 timestamps no later than now. `--measured-at` is refused
+  on derived stamps, which inherit `measured_at` from upstream.
 
 ### Fixed
 - With an echo, the time to floor is "never" when no crossing occurs within

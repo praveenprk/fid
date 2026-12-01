@@ -357,6 +357,11 @@ fn run_stamp(args: StampArgs) -> Result<(), String> {
     std::io::stdin()
         .read_to_string(&mut input)
         .map_err(|e| format!("cannot read stdin: {}", e))?;
+    if args.measured_at.is_some()
+        && (upstream_file.is_some() || fid::stamp::parse_input(&input)?.1.is_some())
+    {
+        return Err("--measured-at applies only to a root stamp; a derived stamp inherits measured_at from upstream".to_string());
+    }
 
     let opts = StampOptions {
         source: args.source,
