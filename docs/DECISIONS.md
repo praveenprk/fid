@@ -336,4 +336,4 @@ Risk    : An agent records an acceptance the governor did not give and
           `security`-labelled pull requests, settings and tags stay with
           PK; and the record stays in the register, where PK can reverse
           it by a later entry.
-Status  : PROPOSED
+Status  : ACCEPTED (governor, 2026-12-02, first-hand to the master reviewer session)
