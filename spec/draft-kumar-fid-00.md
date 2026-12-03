@@ -725,7 +725,7 @@ warn, naming the entity.
 `--entity-curves FILE`; it writes the resolved curve into the envelope
 as ordinary curve fields and MUST NOT add the entity or speed to the
 envelope. Producers SHOULD pseudonymize entity names, and per-entity
-output MUST be treated as personal data where entities are people.
+output SHOULD be treated as personal data where entities are people.
 
 ## Acceptance tests {#acceptance}
 
