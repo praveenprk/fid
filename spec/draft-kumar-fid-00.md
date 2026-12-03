@@ -681,6 +681,52 @@ Richer curves:
 Echo:
 : Tested only when a period is given; kept on the same held-out rule.
 
+## Per-entity curves {#entity-curves}
+
+A type MAY opt in to per-entity curves by setting `per_entity: true` in
+its registry entry, and the calibrator MUST also be explicitly asked to
+fit per-entity curves for that type. A calibrator MUST NOT write
+per-entity curves for a type that has not explicitly opted in. This
+restriction is important for facts that change and stay changed: an
+entity with no recorded change could otherwise receive a high baseline
+and never be checked again.
+
+For a state's curve with baseline `b` and half-life `h`, entity `e` has
+baseline `b_e` and positive speed `r_e` (where 1 is the state's pace).
+The entity curve uses `b_e`, `h/r_e`, and, when present, `h_f/r_e`.
+All other parameters are unchanged, including echo period, strength,
+width and fade `h_r`; `h_r` MUST NOT be divided by speed. Fidelity,
+time-to-floor and staleness use this resolved curve as an ordinary curve.
+
+A calibrator MUST fit raw `(b_e, log(r_e))` by maximum likelihood on that
+entity's checks, holding the state's other parameters fixed. It MUST
+jointly shrink each raw estimate toward `(b, 0)` by empirical Bayes,
+estimating between-entity covariance from raw estimates less their
+sampling covariance. An entity's weight MUST grow with its information.
+If the between-entity covariance is not positive definite, every entity
+MUST receive the state's curve exactly. Entities MUST be processed in
+bytewise UTF-8 order.
+
+For held-out evidence, each entity's checks MUST be split by measured
+time: the first 70% fit the per-entity parameters and the remainder score
+them. Per-entity curves MUST be kept for a state only when the shrunk
+curves give a lower held-out Brier score than the state's curve.
+Every written `b_e` and `r_e` MUST carry a 95% range.
+
+Per-entity output MUST be a separate CSV with columns, in this order:
+`type`, `state`, `entity`, `baseline`, `speed`, `baseline_low`,
+`baseline_high`, `speed_low`, `speed_high`, `raw_baseline`, `raw_speed`,
+`checks`. It MUST NOT change the registry or envelope format. Lookup by
+type, state and entity resolves the state's entry using the entity's row.
+If no row exists for an entity, lookup MUST use the state's curve and
+warn, naming the entity.
+
+`fid stamp` MUST accept `--entity NAME` together with
+`--entity-curves FILE`; it writes the resolved curve into the envelope
+as ordinary curve fields and MUST NOT add the entity or speed to the
+envelope. Producers SHOULD pseudonymize entity names, and per-entity
+output MUST be treated as personal data where entities are people.
+
 ## Acceptance tests {#acceptance}
 
 Each test generates synthetic ledgers from a known truth: one entity
@@ -698,6 +744,10 @@ The generator's seeds are free; the bounds must hold for any seeds.
 | Shape found | s0 1, b 0.03, h 180 s, k 3; 100 checks per minutes age; 20 ledgers | kept in ≥ 18 of 20 |
 | Two clocks found | s0 1, b 0.07, h 60 d, m 0.3, h_f 2 d; 500 checks per days age; 20 ledgers | kept in ≥ 18 of 20 |
 | Right curve | the two "found" truths, in every ledger where a richer curve is kept | written curve within 3 standard errors of the truth at every age: sqrt(p̃(1 − p̃)/n), with n the checks at that age and p̃ = (np + 1)/(n + 2) for the truth p |
+| Per-entity: no spread, no change | 40 entities sharing (s0 0.95, b 0.2, h 10 d); 200 checks each, ages on the days grid; 20 ledgers | curves kept in ≤ 2 of 20; where kept, every r_e in [0.8, 1.25] and every \|b_e − b\| ≤ 0.05 |
+| Per-entity: real spread, closer to truth | 40 entities, r_e log-uniform on [0.5, 2], b_e uniform on [0.05, 0.35], same s0 and h; 200 checks each; 20 ledgers | kept in ≥ 18 of 20; in each kept ledger, mean absolute fidelity error over days ages ≤ 0.5 × the state curve's error |
+| Per-entity: little history, state's curve | as real spread, plus 5 entities with 5 checks each | those 5 entities' curves within 0.02 of the state's fidelity at every days age |
+| Per-entity: change-and-stay is not modelled | a fact that flips once and stays (b 0); 40 entities | no per-entity curves unless explicitly requested; if requested, no entity's b_e above 0.5 |
 
 The bounds for the last four tests were fixed after the reference
 implementation's results on the same truths were known: richer curve
@@ -880,7 +930,7 @@ the option that fails closed or uses an existing standard:
 7. Richer-curve acceptance bounds as in {{acceptance}}: at most 3 false
    keeps in 40, at least 18 of 20 found, the written curve right within
    3 standard errors.
-8. Per-entity curves: specified here before any code is merged.
+8. Per-entity curves are specified in {{entity-curves}}.
 9. The re-check benchmark (calibration/decisions.py) is evidence about
    the model, not part of it; its rule stays with it.
 10. Calibration refusal is an epistemic answer: exit 2.

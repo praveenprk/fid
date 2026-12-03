@@ -3,6 +3,12 @@
   {
    "exempt": "enforced by spec/traceability.py in CI",
    "what": "every MUST has a vector or a listed gap"
+   }
+  ],
+ "entity-curves": [
+  {
+   "issue": 14,
+   "what": "per-entity model, estimation and shrinkage, time-based held-out evidence, deterministic order, uncertainty, opt-in, CSV output, fallback lookup, stamping flags and unchanged envelope"
   }
  ],
  "security": [
