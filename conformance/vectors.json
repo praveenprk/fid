@@ -1921,8 +1921,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 1553.4523859422802,
-   "cost": 0.011146763351484481,
+   "seconds": 1553.4524736494695,
+   "cost": 0.011146763351484394,
    "sections": [
     "staleness",
     "tolerances"
@@ -1937,8 +1937,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 16149.095432978627,
-   "cost": 0.10936370740476353,
+   "seconds": 16149.094426197064,
+   "cost": 0.10936370740476345,
    "sections": [
     "staleness",
     "tolerances"
@@ -1972,8 +1972,8 @@
    },
    "echo": null,
    "shape": null,
-   "seconds": 15018.605982397303,
-   "cost": 0.01157711128374447,
+   "seconds": 15018.605641819848,
+   "cost": 0.011577111283744508,
    "sections": [
     "staleness",
     "tolerances"
@@ -1988,8 +1988,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 12659.082576931312,
-   "cost": 0.0636833647905159,
+   "seconds": 12659.082576930592,
+   "cost": 0.06368336479051606,
    "sections": [
     "staleness",
     "tolerances"
@@ -2009,7 +2009,7 @@
     "fade": "345h"
    },
    "shape": null,
-   "seconds": 1653.264538293901,
+   "seconds": 1653.264535758854,
    "cost": 0.10387973362532948,
    "sections": [
     "staleness",
@@ -2025,8 +2025,8 @@
    "fast": null,
    "echo": null,
    "shape": 3.0,
-   "seconds": 101.7719894134881,
-   "cost": 0.11422036717650745,
+   "seconds": 101.77198905640135,
+   "cost": 0.11422036717650749,
    "sections": [
     "staleness",
     "tolerances"
@@ -2044,8 +2044,8 @@
    },
    "echo": null,
    "shape": 2.5,
-   "seconds": 109.17903135323104,
-   "cost": 0.1125620797227266,
+   "seconds": 109.17902944341803,
+   "cost": 0.11256207972272651,
    "sections": [
     "staleness",
     "tolerances"
@@ -2080,7 +2080,7 @@
    },
    "echo": null,
    "shape": null,
-   "seconds": 142602.94331361173,
+   "seconds": 142602.9433136117,
    "sections": [
     "staleness",
     "tolerances"
@@ -2128,7 +2128,7 @@
    "fast": null,
    "echo": null,
    "shape": 3.0,
-   "seconds": 122.64246894390956,
+   "seconds": 122.6424689439095,
    "sections": [
     "staleness",
     "tolerances"
@@ -3066,8 +3066,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:25:53.452Z",
-   "seconds": 1553.4523859422802,
-   "cost": 0.011146763351484481,
+   "seconds": 1553.4524736494695,
+   "cost": 0.011146763351484394,
    "sections": [
     "recheck"
    ]
@@ -3079,9 +3079,9 @@
    "staleness": null,
    "floor": null,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.095Z",
-   "seconds": 16149.095432978627,
-   "cost": 0.10936370740476353,
+   "recheck_at": "2026-01-01T04:29:09.094Z",
+   "seconds": 16149.094426197064,
+   "cost": 0.10936370740476345,
    "sections": [
     "recheck"
    ]
@@ -3106,8 +3106,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T04:10:18.606Z",
-   "seconds": 15018.605982397303,
-   "cost": 0.01157711128374447,
+   "seconds": 15018.605641819848,
+   "cost": 0.011577111283744508,
    "sections": [
     "recheck"
    ]
@@ -3120,8 +3120,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T03:30:59.083Z",
-   "seconds": 12659.082576931312,
-   "cost": 0.0636833647905159,
+   "seconds": 12659.082576930592,
+   "cost": 0.06368336479051606,
    "sections": [
     "recheck"
    ]
@@ -3134,7 +3134,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:27:33.265Z",
-   "seconds": 1653.264538293901,
+   "seconds": 1653.264535758854,
    "cost": 0.10387973362532948,
    "sections": [
     "recheck"
@@ -3148,8 +3148,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:01:41.772Z",
-   "seconds": 101.7719894134881,
-   "cost": 0.11422036717650745,
+   "seconds": 101.77198905640135,
+   "cost": 0.11422036717650749,
    "sections": [
     "recheck"
    ]
@@ -3162,8 +3162,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:01:49.179Z",
-   "seconds": 109.17903135323104,
-   "cost": 0.1125620797227266,
+   "seconds": 109.17902944341803,
+   "cost": 0.11256207972272651,
    "sections": [
     "recheck"
    ]
@@ -3189,7 +3189,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-02T15:36:42.943Z",
-   "seconds": 142602.94331361173,
+   "seconds": 142602.9433136117,
    "sections": [
     "recheck"
    ]
@@ -3227,7 +3227,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:02:02.642Z",
-   "seconds": 122.64246894390956,
+   "seconds": 122.6424689439095,
    "sections": [
     "recheck"
    ]
@@ -3251,9 +3251,9 @@
    "staleness": null,
    "floor": 0.2,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.095Z",
-   "seconds": 16149.095432978627,
-   "cost": 0.10936370740476353,
+   "recheck_at": "2026-01-01T04:29:09.094Z",
+   "seconds": 16149.094426197064,
+   "cost": 0.10936370740476345,
    "sections": [
     "recheck"
    ]
@@ -3394,9 +3394,9 @@
    "staleness": null,
    "floor": null,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.095Z",
-   "seconds": 16149.095432978627,
-   "cost": 0.10936370740476353,
+   "recheck_at": "2026-01-01T04:29:09.094Z",
+   "seconds": 16149.094426197064,
+   "cost": 0.10936370740476345,
    "sections": [
     "recheck"
    ]
@@ -5872,6 +5872,257 @@
    "error": "dates without times",
    "sections": [
     "ledger"
+   ]
+  }
+ ],
+ "entity_lookup": [
+  {
+   "name": "valid entity row resolves and scales the clocks",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 2.0
+   },
+   "resolved_curve": {
+    "baseline": 0.25,
+    "half_life_seconds": 3456000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 129600.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "zero speed fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 0.0
+   },
+   "error": "speed must be positive",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "negative speed fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": -1.0
+   },
+   "error": "speed must be positive",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline below zero fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": -0.01,
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline above one fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 1.01,
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "non-finite baseline fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": "nan",
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "non-finite speed fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": "inf"
+   },
+   "error": "invalid speed",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "entity row naming an unknown state fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 1.0
+   },
+   "error": "unknown state",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "no entity row uses the state curve and warns",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity": "vessel-42",
+   "resolved_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "warning": "no entity curve for vessel-42; using state's curve",
+   "sections": [
+    "entity-curves"
    ]
   }
  ],
