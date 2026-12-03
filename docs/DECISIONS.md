@@ -337,3 +337,34 @@ Risk    : An agent records an acceptance the governor did not give and
           PK; and the record stays in the register, where PK can reverse
           it by a later entry.
 Status  : ACCEPTED (governor, 2026-12-02, first-hand to the master reviewer session)
+
+---
+
+## DECISION-012 — Per-entity curves: the proposal for #14 is accepted with its recommendations
+
+Date    : 2026-12-03
+Refs    : plans/2026-11-27-per-entity-curves-proposal.md; #14; Decision 8
+Decision: The plan's §1–§6 are accepted as the basis for a draft section,
+          with Q1–Q6 each answered A:
+          Q1 A: the acceptance bounds are those in §5, fixed before any run.
+          Q2 A: explicit opt-in per type, a calibrator flag plus registry key
+                `per_entity: true`.
+          Q3 A: only h and h_f scale with speed; echo fade h_r does not.
+          Q4 A: split each entity's checks by measured time, first 70% to fit
+                and the rest to score.
+          Q5 A: an entity without a row uses the state's curve, with a
+                warning naming the entity.
+          Q6 A: do not record the entity in the envelope; provenance may use
+                `ext`.
+          Work follows the plan's "Order of work": draft text first, then
+          vectors, tests, code (Decision 8).
+Reason  : Fixing the acceptance bounds before a run avoids the richer-curve
+          weakness of setting them after results are known. Explicit opt-in
+          is checkable by lookup and avoids treating change-and-stay facts
+          as per-entity curves by default.
+Risk    : Per-entity curves can miss facts that change and stay changed;
+          for entities with little history, the state's curve remains the
+          appropriate shrinkage limit. The proposed bounds leave room for
+          seed noise, and the benchmark target remains evidence rather than
+          an acceptance test.
+Status  : ACCEPTED (governor, 2026-12-03, first-hand to the master reviewer session)

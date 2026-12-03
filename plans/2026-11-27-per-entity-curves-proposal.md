@@ -1,6 +1,7 @@
 # Proposal: a draft section for per-entity curves (#14)
 
-Date: 2026-11-27. Status: proposed, for the governor. This is a proposal
+Date: 2026-11-27. Status: ACCEPTED (governor, 2026-12-03) with every
+recommendation: Q1 A, Q2 A, Q3 A, Q4 A, Q5 A, Q6 A. This is a proposal
 for a draft section, not draft text. Nothing in
 spec/draft-kumar-fid-00.md or the code changes until the governor
 accepts it. Decision 8 still holds: specified first, then vectors and
