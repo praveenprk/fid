@@ -6,7 +6,7 @@ python3 -m unittest test_ecb_fx (from calibration/)
 import tempfile
 import unittest
 import zipfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import ecb_fx
 import fidcal
@@ -52,6 +52,33 @@ class ECBData(unittest.TestCase):
         observations = list(result["0.005_pegged"])
         self.assertTrue(observations)
         self.assertTrue(observations[0][2])
+
+    def test_ended_series_has_no_late_observations(self):
+        start = date(2000, 1, 3)
+        ended = [(start + timedelta(days=i), 1.0 + i * 0.001) for i in range(20)]
+        continuing = [
+            (start + timedelta(days=i), 2.0 + i * 0.001) for i in range(900)
+        ]
+        old_start, old_lags = ecb_fx.START, ecb_fx.LAGS
+        try:
+            ecb_fx.START = start
+            ecb_fx.LAGS = [0]
+            result = ecb_fx.observations({"ENDED": ended, "CONTINUING": continuing})
+        finally:
+            ecb_fx.START, ecb_fx.LAGS = old_start, old_lags
+
+        recorded_at = [
+            observation[3]
+            for group in result.values()
+            if group != result["_metadata"]
+            for observation in group
+            if observation[0] == "ENDED"
+        ]
+        self.assertTrue(recorded_at)
+        self.assertLessEqual(
+            max(recorded_at),
+            datetime.combine(ended[-1][0], datetime.min.time(), timezone.utc).timestamp(),
+        )
 
 
 if __name__ == "__main__":
