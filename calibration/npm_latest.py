@@ -6,8 +6,11 @@ Packages are the first 1,000 names in the published ranking npm-high-impact
 parsed from its ES-module export without executing JavaScript.
 
 "Latest" means the highest semver release without a prerelease part,
-published so far, present in `versions`, and not deprecated. We take the
-same monthly snapshots, lags, states and time cutoff as pypi_latest.py.
+published so far, present in `versions`, and not deprecated. Deprecation
+status is today's status, applied to historical releases. Ground truth is
+the highest stable version, not necessarily the latest dist-tag that npm
+installs; this definition difference may partly explain the gap from PyPI.
+We take the same monthly snapshots, lags and states as pypi_latest.py.
 Still correct means that Y remains that package's latest version at the
 later snapshot.
 
@@ -98,6 +101,14 @@ def latest_at(changes, at):
     return current
 
 
+def parse_ranking(source, start, n):
+    """Read the quoted names in the published ranking's ES-module export."""
+    names = TOP_NAME.findall(source)[start : start + n]
+    if len(names) < min(n, 1000 - start):
+        raise ValueError(f"ranking contains only {len(names)} quoted package names")
+    return names
+
+
 def state(age):
     if age <= JUST_RELEASED:
         return "just_released"
@@ -129,9 +140,7 @@ def fetch(cache_dir, n, start=0):
     top_path = os.path.join(cache_dir, "npm", "_top.js")
     fidcal.download(TOP_URL, top_path, pause=0)
     with open(top_path) as f:
-        names = TOP_NAME.findall(f.read())[start : start + n]
-    if len(names) < min(n, 1000 - start):
-        raise ValueError(f"ranking contains only {len(names)} quoted package names")
+        names = parse_ranking(f.read(), start, n)
     packages, skipped = {}, 0
     for i, name in enumerate(names):
         encoded = name.replace("/", "%2f")
@@ -170,7 +179,10 @@ def main(argv=None):
         "quiet": "latest is 30 days to 1 year old",
         "dormant": "no new latest version for over a year",
     }
-    truth = "Y is still the highest non-prerelease, non-deprecated version on npm"
+    truth = (
+        "Y is still the highest stable version, using today's deprecation status; "
+        "this may differ from the latest dist-tag npm installs"
+    )
     results = [
         fidcal.analyze(
             f"npm latest version — {labels[group]}",
@@ -185,7 +197,9 @@ def main(argv=None):
     fidcal.write_results(
         results,
         "npm_latest",
-        f"\nSkipped {skipped} package entities during fetch.\n",
+        f"\nSkipped {skipped} package entities during fetch. "
+        f"{1000 - len(packages) - skipped} of 1,000 names had no stable release "
+        f"({len(packages)} used).\n",
     )
 
 
