@@ -1,0 +1,768 @@
+[
+  {
+    "experiment": "npm latest version \u2014 all snapshots",
+    "fact": "the latest version of package X is Y",
+    "truth": "Y is still the highest non-prerelease, non-deprecated version on npm",
+    "entities": 966,
+    "observations": 1053988,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 81076
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9868395086092062,
+        "n": 81076
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9631210222507277,
+        "n": 81076
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.9195939612215699,
+        "n": 81076
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.8719966451230944,
+        "n": 81076
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.7935640633479698,
+        "n": 81076
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.6946075287384676,
+        "n": 81076
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.6277073363264097,
+        "n": 81076
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.4978785337214465,
+        "n": 81076
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.41884158073905964,
+        "n": 81076
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.36468252010459323,
+        "n": 81076
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.2920469682766787,
+        "n": 81076
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.24658345256302727,
+        "n": 81076
+      }
+    ],
+    "empirical_half_life_s": 15596324.529735891,
+    "empirical_half_life": "181d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 19076356.345244184,
+      "half_life": "221d"
+    },
+    "shape_error": 0.14549373047738973,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.3,
+      "half_life_s": 7252861.36735311,
+      "half_life": "84d"
+    },
+    "shape_error_with_baseline": 0.05510424574046591,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.16029056455878113,
+      "fitted_half_life_with_baseline": 0.153612402974688,
+      "constant_base_rate": 0.2235410907466332
+    },
+    "reliability_test": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.14674227308703308,
+        "actual": 0.266086097660861,
+        "n": 83022
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.3269009009657184,
+        "actual": 0.36168726361687265,
+        "n": 41511
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4319957721111026,
+        "actual": 0.41444436414444363,
+        "n": 41511
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5726288730050076,
+        "actual": 0.49148418491484186,
+        "n": 41511
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7567224544078283,
+        "actual": 0.6182457661824576,
+        "n": 41511
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8295596603631152,
+        "actual": 0.6849750668497506,
+        "n": 41511
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9727995544457763,
+        "actual": 0.9191820641918207,
+        "n": 249066
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.33288004315376096,
+        "actual": 0.32707595577075954,
+        "n": 166044
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4666303242313979,
+        "actual": 0.49148418491484186,
+        "n": 41511
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.64152778358719,
+        "actual": 0.6182457661824576,
+        "n": 41511
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7326881992372659,
+        "actual": 0.6849750668497506,
+        "n": 41511
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8525213050239406,
+        "actual": 0.7852858278528583,
+        "n": 41511
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9734734328296307,
+        "actual": 0.9459613114596132,
+        "n": 207555
+      }
+    ]
+  },
+  {
+    "experiment": "npm latest version \u2014 latest released in the 30 days before",
+    "fact": "the latest version of package X is Y",
+    "truth": "Y is still the highest non-prerelease, non-deprecated version on npm",
+    "entities": 964,
+    "observations": 224731,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 17287
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9548793891363452,
+        "n": 17287
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.8788685139121883,
+        "n": 17287
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.7517209463758894,
+        "n": 17287
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.6338288887603402,
+        "n": 17287
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.4865505871464106,
+        "n": 17287
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.3398507549025279,
+        "n": 17287
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.27060797130791925,
+        "n": 17287
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.16093017874703536,
+        "n": 17287
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.11627234337941807,
+        "n": 17287
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.08902643605021114,
+        "n": 17287
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.05952449817782148,
+        "n": 17287
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.042517498698443915,
+        "n": 17287
+      }
+    ],
+    "empirical_half_life_s": 2465759.622937942,
+    "empirical_half_life": "29d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 2986742.2762902146,
+      "half_life": "35d"
+    },
+    "shape_error": 0.13492156558315713,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.11,
+      "half_life_s": 2127097.9815668967,
+      "half_life": "25d"
+    },
+    "shape_error_with_baseline": 0.09194987783124786,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.13251106111188526,
+      "fitted_half_life_with_baseline": 0.1285695081578195,
+      "constant_base_rate": 0.24635362587429727
+    },
+    "reliability_test": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.00814005425899001,
+        "actual": 0.08694232861806311,
+        "n": 45950
+      },
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.1831180801090561,
+        "actual": 0.2566920565832427,
+        "n": 9190
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.32046962046060257,
+        "actual": 0.3258977149075082,
+        "n": 9190
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5714054263423326,
+        "actual": 0.4737758433079434,
+        "n": 9190
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7701477213902698,
+        "actual": 0.6257889009793254,
+        "n": 9190
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8775806067765342,
+        "actual": 0.7451577801958651,
+        "n": 9190
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9756964523222648,
+        "actual": 0.9422560754443235,
+        "n": 27570
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.13365193024330377,
+        "actual": 0.11523394994559304,
+        "n": 55140
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.28882431689354904,
+        "actual": 0.3258977149075082,
+        "n": 9190
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5106935815710062,
+        "actual": 0.4737758433079434,
+        "n": 9190
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7224407689925625,
+        "actual": 0.6257889009793254,
+        "n": 9190
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8481125439885341,
+        "actual": 0.7451577801958651,
+        "n": 9190
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9692897106606183,
+        "actual": 0.9422560754443235,
+        "n": 27570
+      }
+    ]
+  },
+  {
+    "experiment": "npm latest version \u2014 latest is 30 days to 1 year old",
+    "fact": "the latest version of package X is Y",
+    "truth": "Y is still the highest non-prerelease, non-deprecated version on npm",
+    "entities": 941,
+    "observations": 502723,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 38671
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9931990380388405,
+        "n": 38671
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9791316490393318,
+        "n": 38671
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.9486695456543663,
+        "n": 38671
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.9078896330583641,
+        "n": 38671
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.8244420883866463,
+        "n": 38671
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.7075844948410954,
+        "n": 38671
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.6215768922448346,
+        "n": 38671
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.457138424142122,
+        "n": 38671
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.35755475679449716,
+        "n": 38671
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.2928292518941843,
+        "n": 38671
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.20935584805151147,
+        "n": 38671
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.16084404333997052,
+        "n": 38671
+      }
+    ],
+    "empirical_half_life_s": 13675432.489385124,
+    "empirical_half_life": "158d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 15563793.210388182,
+      "half_life": "180d"
+    },
+    "shape_error": 0.10057681718101616,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.19,
+      "half_life_s": 9211360.842786474,
+      "half_life": "107d"
+    },
+    "shape_error_with_baseline": 0.03619110747122378,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.13718959912406997,
+      "fitted_half_life_with_baseline": 0.13429518861438244,
+      "constant_base_rate": 0.22822479828169448
+    },
+    "reliability_test": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.06340162644109308,
+        "actual": 0.158375686636891,
+        "n": 19479
+      },
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.1261115373811861,
+        "actual": 0.20581138662148982,
+        "n": 19479
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.25179679593095117,
+        "actual": 0.2907233430874275,
+        "n": 19479
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.35512186271924473,
+        "actual": 0.3549463524821603,
+        "n": 19479
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5027424750953168,
+        "actual": 0.45289799271009806,
+        "n": 19479
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7515957616874072,
+        "actual": 0.6566558858257611,
+        "n": 38958
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8928350875368689,
+        "actual": 0.8187278607731403,
+        "n": 19479
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9814662910886728,
+        "actual": 0.965049540530828,
+        "n": 97395
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.1978815349353945,
+        "actual": 0.158375686636891,
+        "n": 19479
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.24245762881368063,
+        "actual": 0.24826736485445866,
+        "n": 38958
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.3323453191993158,
+        "actual": 0.3549463524821603,
+        "n": 19479
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.44520810421553747,
+        "actual": 0.45289799271009806,
+        "n": 19479
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6446631328957576,
+        "actual": 0.6135838595410442,
+        "n": 19479
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7400086280431741,
+        "actual": 0.6997279121104779,
+        "n": 19479
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8595842917152473,
+        "actual": 0.8187278607731403,
+        "n": 19479
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9751098141673319,
+        "actual": 0.965049540530828,
+        "n": 97395
+      }
+    ]
+  },
+  {
+    "experiment": "npm latest version \u2014 no new latest version for over a year",
+    "fact": "the latest version of package X is Y",
+    "truth": "Y is still the highest non-prerelease, non-deprecated version on npm",
+    "entities": 687,
+    "observations": 326534,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 25118
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9990445099132097,
+        "n": 25118
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9964567242614858,
+        "n": 25118
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.9903654749581973,
+        "n": 25118
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.9806513257424955,
+        "n": 25118
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.9573214427900311,
+        "n": 25118
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.9187833426228202,
+        "n": 25118
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.8829126522812326,
+        "n": 25118
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.7924994028186958,
+        "n": 25118
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.7214348276136635,
+        "n": 25118
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.6650211004060833,
+        "n": 25118
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.5793853013774982,
+        "n": 25118
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.5190301775619078,
+        "n": 25118
+      }
+    ],
+    "empirical_half_life_s": null,
+    "empirical_half_life": "\u2014",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 57838252.93450003,
+      "half_life": "1.8y"
+    },
+    "shape_error": 0.04942812151927323,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.42,
+      "half_life_s": 25009079.693360347,
+      "half_life": "289d"
+    },
+    "shape_error_with_baseline": 0.003520741330197863,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.10265520965903108,
+      "fitted_half_life_with_baseline": 0.10219782844444168,
+      "constant_base_rate": 0.12939181080970935
+    },
+    "reliability_test": [
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4669322238021658,
+        "actual": 0.5187665472667808,
+        "n": 12842
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5645648642911454,
+        "actual": 0.5817629652702071,
+        "n": 12842
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.683324391341452,
+        "actual": 0.6682759694751597,
+        "n": 12842
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7513753151994982,
+        "actual": 0.7245756112755023,
+        "n": 12842
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8270656807317174,
+        "actual": 0.7945024139542127,
+        "n": 12842
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9738775286919606,
+        "actual": 0.9658639619996885,
+        "n": 102736
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5484696883909264,
+        "actual": 0.550264756268494,
+        "n": 25684
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6589824651830813,
+        "actual": 0.6682759694751597,
+        "n": 12842
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7545842026766464,
+        "actual": 0.7595390126148575,
+        "n": 25684
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8840754071471011,
+        "actual": 0.8840523282977729,
+        "n": 12842
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9775857326259363,
+        "actual": 0.9775513382428194,
+        "n": 89894
+      }
+    ]
+  }
+]
