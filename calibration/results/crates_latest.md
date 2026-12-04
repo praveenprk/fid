@@ -216,3 +216,7 @@ Reliability on the held-out half, decay to baseline:
 | 0.9–1.0 | 0.981 | 0.982 | 36,954 |
 
 Data: 1,000 crates listed; 30 had no stable release in the snapshot period and were left out; 970 used; 891,514 observations; 2015-01-01–2024-10-01. 0 of 1,000 crate histories skipped.
+
+Caveats: the sample is today's 1,000 most-downloaded crates, so crates that were popular earlier and later died are missing. This survivorship bias may lean the still-correct and dormant rates toward well-kept crates. Versions are observed as they are now; deleted versions cannot be recovered. Current yank status is applied to every snapshot, so versions yanked now are dropped even from past snapshots; historical answers can therefore differ from what was true then. Crates.io histories may also be affected by crate transfers or other registry corrections.
+
+The cached crate data files were fetched 2026-12-03–2026-12-04; the latest release creation timestamp in the cache is 2026-12-03. Thus the 2024-10-01 last snapshot is about two years before the cached data end.

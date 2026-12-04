@@ -14,8 +14,13 @@ States:
   quiet          latest version is 30 days to 1 year old
   dormant        no new latest version for over a year
 
-Caveat: versions are observed as they are now; deleted versions cannot be
-recovered. Current yanked status is used, and crates.io histories may be
+Caveats: the sample is today's 1,000 most-downloaded crates, so crates
+that were popular earlier and later died are missing. This survivorship
+bias may lean the still-correct and dormant rates toward well-kept crates.
+Versions are observed as they are now; deleted versions cannot be
+recovered. Current yank status is applied to every snapshot, so versions
+yanked now are dropped even from past snapshots; historical answers can
+therefore differ from what was true then. Crates.io histories may also be
 affected by crate transfers or other registry corrections.
 
 Usage: python3 crates_latest.py
