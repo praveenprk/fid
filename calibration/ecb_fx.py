@@ -17,6 +17,7 @@ Usage: python3 ecb_fx.py
 """
 
 import csv
+import io
 import os
 import zipfile
 from bisect import bisect_right
@@ -47,8 +48,6 @@ def read_rates(path):
     rates = {}
     with zipfile.ZipFile(path) as archive:
         with archive.open("eurofxref-hist.csv") as raw:
-            import io
-
             text = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")
             for row in csv.DictReader(text):
                 day = date.fromisoformat(row["Date"])
@@ -106,6 +105,8 @@ def observations(histories, skipped=0):
         for currency, history in histories.items():
             days = [item[0] for item in history]
             for snapshot_index, snapshot in enumerate(snapshots):
+                if snapshot > days[-1]:
+                    continue
                 i = bisect_right(days, snapshot) - 1
                 if i < 1:
                     continue
@@ -120,6 +121,8 @@ def observations(histories, skipped=0):
                 at = datetime.combine(snapshot, datetime.min.time(), timezone.utc)
                 for lag, lag_days in zip(LAGS, LAG_DAYS):
                     target = snapshot + timedelta(days=lag_days)
+                    if target > days[-1]:
+                        continue
                     j = bisect_right(days, target) - 1
                     if j < i:
                         continue
