@@ -749,10 +749,12 @@ The generator's seeds are free; the bounds must hold for any seeds.
 | Per-entity: little history, state's curve | as real spread, plus 5 entities with 5 checks each | those 5 entities' curves within 0.02 of the state's fidelity at every days age |
 | Per-entity: change-and-stay is not modelled | a fact that flips once and stays (b 0); 40 entities | no per-entity curves unless explicitly requested; if requested, no entity's b_e above 0.5 |
 
-The bounds for the last four tests were fixed after the reference
-implementation's results on the same truths were known: richer curve
-kept on one-clock truths in 1 of 40 ledgers, a shape in 20 of 20, two
-clocks in 20 of 20 (fid 0.4). They bind every later change.
+The bounds for the "No false richer curve", "Shape found", and "Two
+clocks found" tests were fixed after the reference implementation's
+results on the same truths were known: richer curve kept on one-clock
+truths in 1 of 40 ledgers, a shape in 20 of 20, two clocks in 20 of 20
+(fid 0.4). They bind every later change. The four per-entity bounds were
+fixed before any run (DECISION-012).
 
 The "right curve" test first used sqrt(p(1 − p)/n), which is zero where
 the truth is 0 or 1, so it demanded an exact value there. Its first run
@@ -906,10 +908,8 @@ None is known. Requirements fid meets but no test vector yet proves are
 listed in `spec/gaps.json` and tracked in
 [#16](https://github.com/praveenprk/fid/issues/16).
 
-Per-entity curves (each entity's own baseline and speed, shrunk toward
-its state's) are not part of this document. A first implementation is
-parked unmerged until a section specifying them, with acceptance tests,
-is added here ([#14](https://github.com/praveenprk/fid/issues/14)).
+Per-entity curves are specified in {{entity-curves}}. Their acceptance
+tests are in {{acceptance}} ([#14](https://github.com/praveenprk/fid/issues/14)).
 
 # Decision Record {#decisions}
 
