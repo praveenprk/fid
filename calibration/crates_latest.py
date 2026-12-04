@@ -16,12 +16,13 @@ States:
 
 Caveats: the sample is today's 1,000 most-downloaded crates, so crates
 that were popular earlier and later died are missing. This survivorship
-bias may lean the still-correct and dormant rates toward well-kept crates.
+bias likely pushes estimated dormant half-lives up: the sample omits
+crates that stopped being maintained and may have had shorter half-lives.
 Versions are observed as they are now; deleted versions cannot be
-recovered. Current yank status is applied to every snapshot, so versions
-yanked now are dropped even from past snapshots; historical answers can
-therefore differ from what was true then. Crates.io histories may also be
-affected by crate transfers or other registry corrections.
+recovered. Today's yank status is applied to every snapshot. If a later
+release was yanked after an old snapshot, that snapshot can report an older
+"latest" version than was latest at the time. Crates.io histories may also
+be affected by crate transfers or other registry corrections.
 
 Usage: python3 crates_latest.py
 """
