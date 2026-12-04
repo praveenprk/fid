@@ -3,123 +3,123 @@
     "experiment": "ECB EUR exchange rate \u00b10.1% \u2014 pegged",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 0.1%",
-    "entities": 12,
-    "observations": 266253,
+    "entities": 11,
+    "observations": 244039,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19175
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
-        "still_correct": 0.9991699624041794,
-        "n": 20481
+        "still_correct": 0.999113197704747,
+        "n": 19170
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
-        "still_correct": 0.9986328792539427,
-        "n": 20481
+        "still_correct": 0.998539155840768,
+        "n": 19167
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
-        "still_correct": 0.997949318880914,
-        "n": 20481
+        "still_correct": 0.9978083907326236,
+        "n": 19164
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
-        "still_correct": 0.9959962892436893,
-        "n": 20481
+        "still_correct": 0.9957193568594697,
+        "n": 19156
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.9920902299692398,
-        "n": 20481
+        "still_correct": 0.9915404699738903,
+        "n": 19150
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
-        "still_correct": 0.9802255749230995,
-        "n": 20481
+        "still_correct": 0.9788235294117648,
+        "n": 19125
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.9557638787168595,
-        "n": 20481
+        "still_correct": 0.9526406880998584,
+        "n": 19067
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.9136272642937356,
-        "n": 20481
+        "still_correct": 0.9079974678202153,
+        "n": 18956
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.8912650749475123,
-        "n": 20481
+        "still_correct": 0.8843501326259947,
+        "n": 18850
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.8454177042136615,
-        "n": 20481
+        "still_correct": 0.834061135371179,
+        "n": 18549
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.7789658708070895,
-        "n": 20481
+        "still_correct": 0.757048924551432,
+        "n": 17946
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.7544065231189884,
-        "n": 20481
+        "still_correct": 0.7163728567978749,
+        "n": 16564
       }
     ],
     "empirical_half_life_s": null,
     "empirical_half_life": "\u2014",
     "fitted": {
       "s0": 1.0,
-      "half_life_s": 115269818.40790074,
-      "half_life": "3.7y"
+      "half_life_s": 97982158.90316686,
+      "half_life": "3.1y"
     },
-    "shape_error": 0.07004449539742741,
+    "shape_error": 0.07630756919829418,
     "fitted_with_baseline": {
       "s0": 1.0,
-      "baseline": 0.75,
-      "half_life_s": 10062260.418114778,
-      "half_life": "116d"
+      "baseline": 0.72,
+      "half_life_s": 10714987.355590826,
+      "half_life": "124d"
     },
-    "shape_error_with_baseline": 0.010791413180131437,
+    "shape_error_with_baseline": 0.012814432144343635,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 0.1680063512110346,
-      "fitted_half_life_with_baseline": 0.16714679268394372,
-      "constant_base_rate": 0.17013449397061903
+      "fitted_half_life": 0.17575811923616733,
+      "fitted_half_life_with_baseline": 0.1740964866892517,
+      "constant_base_rate": 0.17873545877667874
     },
     "reliability_test": [
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9953119033306291,
-        "actual": 0.8272270406095485,
-        "n": 98696
+        "predicted": 0.9946178964760779,
+        "actual": 0.8182443222143364,
+        "n": 90176
       }
     ],
     "reliability_test_with_baseline": [
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9926547896379124,
-        "actual": 0.8272270406095485,
-        "n": 98696
+        "predicted": 0.9915497888809464,
+        "actual": 0.8182443222143364,
+        "n": 90176
       }
     ]
   },
@@ -127,177 +127,171 @@
     "experiment": "ECB EUR exchange rate \u00b10.1% \u2014 floating",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 0.1%",
-    "entities": 41,
-    "observations": 2914990,
+    "entities": 40,
+    "observations": 2428347,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 224230
+        "n": 187315
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
-        "still_correct": 0.5145609418900237,
-        "n": 224230
+        "still_correct": 0.41887469368797015,
+        "n": 187309
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
-        "still_correct": 0.47857111002096064,
-        "n": 224230
+        "still_correct": 0.3757814877497958,
+        "n": 187303
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
-        "still_correct": 0.34776345716451856,
-        "n": 224230
+        "still_correct": 0.21917895984495378,
+        "n": 187299
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
-        "still_correct": 0.3034830308165723,
-        "n": 224230
+        "still_correct": 0.16615231830510646,
+        "n": 187292
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.28054676002319046,
-        "n": 224230
+        "still_correct": 0.138687027791868,
+        "n": 187285
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
-        "still_correct": 0.2531507826784998,
-        "n": 224230
+        "still_correct": 0.10585565138447571,
+        "n": 187255
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.23095482317263524,
-        "n": 224230
+        "still_correct": 0.07922728025515137,
+        "n": 187183
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.2163894215760603,
-        "n": 224230
+        "still_correct": 0.06163526719842611,
+        "n": 187052
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.21051598804798644,
-        "n": 224230
+        "still_correct": 0.05444429584057777,
+        "n": 186925
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.20008473442447486,
-        "n": 224230
+        "still_correct": 0.041654379634445154,
+        "n": 186511
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.19266824242964814,
-        "n": 224230
+        "still_correct": 0.03264879654015393,
+        "n": 185673
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.1876555322659769,
-        "n": 224230
+        "still_correct": 0.02640463181929381,
+        "n": 183945
       }
     ],
-    "empirical_half_life_s": 121356.13382899633,
-    "empirical_half_life": "1.4d",
+    "empirical_half_life_s": 74338.52824988516,
+    "empirical_half_life": "21h",
     "fitted": {
       "s0": 1.0,
-      "half_life_s": 192134.43834930094,
-      "half_life": "2.2d"
+      "half_life_s": 109699.47482151835,
+      "half_life": "1.3d"
     },
-    "shape_error": 0.24042050082432934,
+    "shape_error": 0.16042976618374005,
     "fitted_with_baseline": {
       "s0": 1.0,
-      "baseline": 0.23,
-      "half_life_s": 85236.5766860557,
+      "baseline": 0.08,
+      "half_life_s": 84726.10917931724,
       "half_life": "24h"
     },
-    "shape_error_with_baseline": 0.0968137481618705,
+    "shape_error_with_baseline": 0.1148689294334857,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 0.25670051621212936,
-      "fitted_half_life_with_baseline": 0.21618252797175955,
-      "constant_base_rate": 0.25180775395388033
+      "fitted_half_life": 0.11671145046321622,
+      "fitted_half_life_with_baseline": 0.11193035332045635,
+      "constant_base_rate": 0.17455683804551866
     },
     "reliability_test": [
       {
         "bin": "0.0\u20130.1",
-        "predicted": 0.008576807721083258,
-        "actual": 0.29131123142080867,
-        "n": 800896
+        "predicted": 0.00843306229822386,
+        "actual": 0.09452087218062476,
+        "n": 692884
       },
       {
         "bin": "0.1\u20130.2",
-        "predicted": 0.14107718221677756,
-        "actual": 0.3690167012945501,
-        "n": 100112
+        "predicted": 0.17937322332955602,
+        "actual": 0.2356985911852139,
+        "n": 77370
       },
       {
         "bin": "0.3\u20130.4",
-        "predicted": 0.30879770648164223,
-        "actual": 0.4092915934153748,
-        "n": 100112
+        "predicted": 0.31805708548777895,
+        "actual": 0.38919261241001385,
+        "n": 77373
       },
       {
-        "bin": "0.4\u20130.5",
-        "predicted": 0.45685955321421556,
-        "actual": 0.5279187310212562,
-        "n": 100112
-      },
-      {
-        "bin": "0.6\u20130.7",
-        "predicted": 0.675913865233001,
-        "actual": 0.5621404027489212,
-        "n": 100112
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5639655002637829,
+        "actual": 0.4334806658395368,
+        "n": 77376
       },
       {
         "bin": "0.9\u20131.0",
         "predicted": 1.0,
         "actual": 1.0,
-        "n": 100112
+        "n": 77379
       }
     ],
     "reliability_test_with_baseline": [
       {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.07356503682635743,
+        "actual": 0.09452087218062476,
+        "n": 692884
+      },
+      {
         "bin": "0.1\u20130.2",
-        "predicted": 0.1734645851742136,
-        "actual": 0.29994517251789105,
-        "n": 901008
+        "predicted": 0.1781164650060589,
+        "actual": 0.2356985911852139,
+        "n": 77370
       },
       {
         "bin": "0.2\u20130.3",
-        "predicted": 0.271441824053443,
-        "actual": 0.4092915934153748,
-        "n": 100112
-      },
-      {
-        "bin": "0.3\u20130.4",
-        "predicted": 0.37441090639739577,
-        "actual": 0.5279187310212562,
-        "n": 100112
+        "predicted": 0.2915247258924977,
+        "actual": 0.38919261241001385,
+        "n": 77373
       },
       {
         "bin": "0.5\u20130.6",
-        "predicted": 0.5818993230266816,
-        "actual": 0.5621404027489212,
-        "n": 100112
+        "predicted": 0.523892052232712,
+        "actual": 0.4334806658395368,
+        "n": 77376
       },
       {
         "bin": "0.9\u20131.0",
         "predicted": 1.0,
         "actual": 1.0,
-        "n": 100112
+        "n": 77379
       }
     ]
   },
@@ -305,123 +299,123 @@
     "experiment": "ECB EUR exchange rate \u00b10.5% \u2014 pegged",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 0.5%",
-    "entities": 12,
-    "observations": 266253,
+    "entities": 11,
+    "observations": 244039,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19175
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
-        "still_correct": 0.9999023485181388,
-        "n": 20481
+        "still_correct": 0.9998956703182055,
+        "n": 19170
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
-        "still_correct": 0.9999023485181388,
-        "n": 20481
+        "still_correct": 0.9998956539886262,
+        "n": 19167
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
-        "still_correct": 0.9998046970362775,
-        "n": 20481
+        "still_correct": 0.9997912753078689,
+        "n": 19164
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
-        "still_correct": 0.9997070455544163,
-        "n": 20481
+        "still_correct": 0.9996867822092295,
+        "n": 19156
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.999609394072555,
-        "n": 20481
+        "still_correct": 0.9995822454308094,
+        "n": 19150
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
-        "still_correct": 0.9993652653679019,
-        "n": 20481
+        "still_correct": 0.9993202614379085,
+        "n": 19125
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.9988281822176651,
-        "n": 20481
+        "still_correct": 0.9987412807468401,
+        "n": 19067
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.9968263268395098,
-        "n": 20481
+        "still_correct": 0.9965710065414645,
+        "n": 18956
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.9943850397929789,
-        "n": 20481
+        "still_correct": 0.9938992042440318,
+        "n": 18850
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.9861823153166349,
-        "n": 20481
+        "still_correct": 0.9847431128362715,
+        "n": 18549
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.9831551193789366,
-        "n": 20481
+        "still_correct": 0.9851777554886882,
+        "n": 17946
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.976563644353303,
-        "n": 20481
+        "still_correct": 0.9857522337599613,
+        "n": 16564
       }
     ],
     "empirical_half_life_s": null,
     "empirical_half_life": "\u2014",
     "fitted": {
       "s0": 1.0,
-      "half_life_s": 1586795746.574251,
-      "half_life": "50y"
+      "half_life_s": 2126502637.9301736,
+      "half_life": "67y"
     },
-    "shape_error": 0.006972284426583819,
+    "shape_error": 0.01014440116856452,
     "fitted_with_baseline": {
       "s0": 1.0,
-      "baseline": 0.97,
-      "half_life_s": 24928915.531946212,
-      "half_life": "289d"
+      "baseline": 0.98,
+      "half_life_s": 13611681.081848517,
+      "half_life": "158d"
     },
-    "shape_error_with_baseline": 0.0031924245256340633,
+    "shape_error_with_baseline": 0.004946563779087976,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 0.008558322003973516,
-      "fitted_half_life_with_baseline": 0.008552441588818557,
-      "constant_base_rate": 0.008640995207677008
+      "fitted_half_life": 0.00587216374006233,
+      "fitted_half_life_with_baseline": 0.005866901665055033,
+      "constant_base_rate": 0.005894177583448533
     },
     "reliability_test": [
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9976104654960759,
-        "actual": 0.991316770689795,
-        "n": 98696
+        "predicted": 0.9972595373466424,
+        "actual": 0.9940782469836764,
+        "n": 90176
       }
     ],
     "reliability_test_with_baseline": [
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9973507482610023,
-        "actual": 0.991316770689795,
-        "n": 98696
+        "predicted": 0.9971395376806996,
+        "actual": 0.9940782469836764,
+        "n": 90176
       }
     ]
   },
@@ -429,201 +423,201 @@
     "experiment": "ECB EUR exchange rate \u00b10.5% \u2014 floating",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 0.5%",
-    "entities": 41,
-    "observations": 2914990,
+    "entities": 40,
+    "observations": 2428347,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 224230
+        "n": 187315
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
-        "still_correct": 0.825509521473487,
-        "n": 224230
+        "still_correct": 0.7911152160333994,
+        "n": 187309
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
-        "still_correct": 0.7560674307630558,
-        "n": 224230
+        "still_correct": 0.7079811855656343,
+        "n": 187303
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
-        "still_correct": 0.6843776479507648,
-        "n": 224230
+        "still_correct": 0.6221549501065142,
+        "n": 187299
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
-        "still_correct": 0.6006243589171832,
-        "n": 224230
+        "still_correct": 0.5218749332592957,
+        "n": 187292
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.5335191544396378,
-        "n": 224230
+        "still_correct": 0.4415249486077369,
+        "n": 187285
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
-        "still_correct": 0.4520403157472238,
-        "n": 224230
+        "still_correct": 0.343921390617073,
+        "n": 187255
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.3813495072024261,
-        "n": 224230
+        "still_correct": 0.25911541112173647,
+        "n": 187183
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.3289345761048923,
-        "n": 224230
+        "still_correct": 0.19613797232855035,
+        "n": 187052
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.3039423805913571,
-        "n": 224230
+        "still_correct": 0.1659970576434399,
+        "n": 186925
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.26834500289880925,
-        "n": 224230
+        "still_correct": 0.12256113580432253,
+        "n": 186511
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.24415555456450966,
-        "n": 224230
+        "still_correct": 0.09235591604595175,
+        "n": 185673
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.22659768987200643,
-        "n": 224230
+        "still_correct": 0.07038516948000761,
+        "n": 183945
       }
     ],
-    "empirical_half_life_s": 853605.517241379,
-    "empirical_half_life": "9.9d",
+    "empirical_half_life_s": 479044.04715941614,
+    "empirical_half_life": "5.5d",
     "fitted": {
       "s0": 1.0,
-      "half_life_s": 990483.1037074735,
-      "half_life": "11d"
+      "half_life_s": 538017.2008298527,
+      "half_life": "6.2d"
     },
-    "shape_error": 0.30391917810656943,
+    "shape_error": 0.22365605465317867,
     "fitted_with_baseline": {
       "s0": 1.0,
-      "baseline": 0.3,
-      "half_life_s": 351085.31353138795,
+      "baseline": 0.16,
+      "half_life_s": 352916.2354695026,
       "half_life": "4.1d"
     },
-    "shape_error_with_baseline": 0.08777828446476055,
+    "shape_error_with_baseline": 0.10584560297016285,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 0.25677285948786543,
-      "fitted_half_life_with_baseline": 0.20962492752325773,
-      "constant_base_rate": 0.2538495476310985
+      "fitted_half_life": 0.18058255296294734,
+      "fitted_half_life_with_baseline": 0.16783334107594486,
+      "constant_base_rate": 0.24444800173467476
     },
     "reliability_test": [
       {
         "bin": "0.0\u20130.1",
-        "predicted": 0.015510696589538575,
-        "actual": 0.3547643306163763,
-        "n": 600672
+        "predicted": 0.005170022619044713,
+        "actual": 0.1647511740349476,
+        "n": 460804
       },
       {
-        "bin": "0.3\u20130.4",
-        "predicted": 0.3177544466693664,
-        "actual": 0.5059333546428001,
-        "n": 100112
-      },
-      {
-        "bin": "0.5\u20130.6",
-        "predicted": 0.563697123169319,
-        "actual": 0.5804998401789995,
-        "n": 100112
-      },
-      {
-        "bin": "0.6\u20130.7",
-        "predicted": 0.6640114749307846,
-        "actual": 0.6414815406744446,
-        "n": 100112
-      },
-      {
-        "bin": "0.7\u20130.8",
-        "predicted": 0.7821775572683178,
-        "actual": 0.7164176122742528,
-        "n": 100112
-      },
-      {
-        "bin": "0.8\u20130.9",
-        "predicted": 0.8489267798091559,
-        "actual": 0.7804858558414576,
-        "n": 100112
-      },
-      {
-        "bin": "0.9\u20131.0",
-        "predicted": 0.9606861132618271,
-        "actual": 0.9206488732619467,
-        "n": 200224
-      }
-    ],
-    "reliability_test_with_baseline": [
-      {
-        "bin": "0.2\u20130.3",
-        "predicted": 0.25068066481070767,
-        "actual": 0.3547643306163763,
-        "n": 600672
-      },
-      {
-        "bin": "0.3\u20130.4",
-        "predicted": 0.3157071616280357,
-        "actual": 0.5059333546428001,
-        "n": 100112
+        "bin": "0.1\u20130.2",
+        "predicted": 0.19465378993212828,
+        "actual": 0.36061228975164517,
+        "n": 77349
       },
       {
         "bin": "0.4\u20130.5",
-        "predicted": 0.47199182692393604,
-        "actual": 0.5804998401789995,
-        "n": 100112
+        "predicted": 0.4411958634576353,
+        "actual": 0.45716353859676334,
+        "n": 77364
       },
       {
         "bin": "0.5\u20130.6",
-        "predicted": 0.5643410248491566,
-        "actual": 0.6414815406744446,
-        "n": 100112
-      },
-      {
-        "bin": "0.6\u20130.7",
-        "predicted": 0.6951077378496223,
-        "actual": 0.7164176122742528,
-        "n": 100112
+        "predicted": 0.5573978747965532,
+        "actual": 0.5360942003696667,
+        "n": 77367
       },
       {
         "bin": "0.7\u20130.8",
-        "predicted": 0.7796600094526248,
-        "actual": 0.7804858558414576,
-        "n": 100112
+        "predicted": 0.7478672670209906,
+        "actual": 0.6745248573441125,
+        "n": 154743
       },
       {
         "bin": "0.8\u20130.9",
-        "predicted": 0.8802737556724606,
-        "actual": 0.8412977465238932,
-        "n": 100112
+        "predicted": 0.8896784307318749,
+        "actual": 0.7946650124069479,
+        "n": 77376
       },
       {
         "bin": "0.9\u20131.0",
         "predicted": 1.0,
         "actual": 1.0,
-        "n": 100112
+        "n": 77379
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.15081129371917026,
+        "actual": 0.1647511740349476,
+        "n": 460804
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.22599673562015613,
+        "actual": 0.36061228975164517,
+        "n": 77349
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4041598419836083,
+        "actual": 0.45716353859676334,
+        "n": 77364
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.508847858340417,
+        "actual": 0.5360942003696667,
+        "n": 77367
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6566566945843827,
+        "actual": 0.6330748352074448,
+        "n": 77370
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7520263481163848,
+        "actual": 0.715973272330141,
+        "n": 77373
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8653477447360319,
+        "actual": 0.7946650124069479,
+        "n": 77376
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 1.0,
+        "actual": 1.0,
+        "n": 77379
       }
     ]
   },
@@ -631,86 +625,86 @@
     "experiment": "ECB EUR exchange rate \u00b12.0% \u2014 pegged",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 2.0%",
-    "entities": 12,
-    "observations": 266253,
+    "entities": 11,
+    "observations": 244039,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19175
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19170
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19167
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19164
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19156
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999477806788512,
+        "n": 19150
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
         "still_correct": 1.0,
-        "n": 20481
+        "n": 19125
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999475533644516,
+        "n": 19067
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999472462544841,
+        "n": 18956
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.999946949602122,
+        "n": 18850
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999460887379373,
+        "n": 18549
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999442772762732,
+        "n": 17946
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.9999511742590694,
-        "n": 20481
+        "still_correct": 0.9999396281091524,
+        "n": 16564
       }
     ],
     "empirical_half_life_s": null,
@@ -720,34 +714,34 @@
       "half_life_s": null,
       "half_life": "infinite"
     },
-    "shape_error": 4.882574093056924e-05,
+    "shape_error": 6.03718908476214e-05,
     "fitted_with_baseline": {
       "s0": 1.0,
       "baseline": 0.99,
-      "half_life_s": 5933736289.955664,
-      "half_life": "188y"
+      "half_life_s": 4909095181.849308,
+      "half_life": "156y"
     },
-    "shape_error_with_baseline": 4.811927103376412e-05,
+    "shape_error_with_baseline": 5.1365401026681745e-05,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 7.092486017670423e-05,
-      "fitted_half_life_with_baseline": 7.092486017670423e-05,
-      "constant_base_rate": 7.092486017670423e-05
+      "fitted_half_life": 7.762597586941093e-05,
+      "fitted_half_life_with_baseline": 7.762597586941093e-05,
+      "constant_base_rate": 7.762597586941093e-05
     },
     "reliability_test": [
       {
         "bin": "0.9\u20131.0",
         "predicted": 1.0,
-        "actual": 0.9999290751398233,
-        "n": 98696
+        "actual": 0.9999223740241305,
+        "n": 90176
       }
     ],
     "reliability_test_with_baseline": [
       {
         "bin": "0.9\u20131.0",
         "predicted": 1.0,
-        "actual": 0.9999290751398233,
-        "n": 98696
+        "actual": 0.9999223740241305,
+        "n": 90176
       }
     ]
   },
@@ -755,189 +749,189 @@
     "experiment": "ECB EUR exchange rate \u00b12.0% \u2014 floating",
     "fact": "1 EUR = R units of currency X",
     "truth": "the ECB rate on the last published day at or before snapshot + lag differs from the snapshot rate by no more than 2.0%",
-    "entities": 41,
-    "observations": 2914990,
+    "entities": 40,
+    "observations": 2428347,
     "curve": [
       {
         "lag_s": 0,
         "lag": "0s",
         "still_correct": 1.0,
-        "n": 224230
+        "n": 187315
       },
       {
         "lag_s": 86400,
         "lag": "1.0d",
-        "still_correct": 0.992926905409624,
-        "n": 224230
+        "still_correct": 0.9915327079852009,
+        "n": 187309
       },
       {
         "lag_s": 172800,
         "lag": "2.0d",
-        "still_correct": 0.9821121170227,
-        "n": 224230
+        "still_correct": 0.9785855004991911,
+        "n": 187303
       },
       {
         "lag_s": 259200,
         "lag": "3.0d",
-        "still_correct": 0.9718324934219328,
-        "n": 224230
+        "still_correct": 0.9662785172371449,
+        "n": 187299
       },
       {
         "lag_s": 432000,
         "lag": "5.0d",
-        "still_correct": 0.9519109842572359,
-        "n": 224230
+        "still_correct": 0.9424321380518121,
+        "n": 187292
       },
       {
         "lag_s": 604800,
         "lag": "7.0d",
-        "still_correct": 0.9172813628863221,
-        "n": 224230
+        "still_correct": 0.9009797901593828,
+        "n": 187285
       },
       {
         "lag_s": 1209600,
         "lag": "14d",
-        "still_correct": 0.838241983677474,
-        "n": 224230
+        "still_correct": 0.8063442898720995,
+        "n": 187255
       },
       {
         "lag_s": 2592000,
         "lag": "30d",
-        "still_correct": 0.7267047228292378,
-        "n": 224230
+        "still_correct": 0.6727801135786904,
+        "n": 187183
       },
       {
         "lag_s": 5270400,
         "lag": "61d",
-        "still_correct": 0.6176336797038755,
-        "n": 224230
+        "still_correct": 0.5420310929581079,
+        "n": 187052
       },
       {
         "lag_s": 7862400,
         "lag": "91d",
-        "still_correct": 0.564500735851581,
-        "n": 224230
+        "still_correct": 0.4781275912799251,
+        "n": 186925
       },
       {
         "lag_s": 15724800,
         "lag": "182d",
-        "still_correct": 0.4719172278464077,
-        "n": 224230
+        "still_correct": 0.3663430038978934,
+        "n": 186511
       },
       {
         "lag_s": 31536000,
         "lag": "365d",
-        "still_correct": 0.3908888195156759,
-        "n": 224230
+        "still_correct": 0.2681219132561008,
+        "n": 185673
       },
       {
         "lag_s": 63072000,
         "lag": "2.0y",
-        "still_correct": 0.34059224903001384,
-        "n": 224230
+        "still_correct": 0.20557775422001143,
+        "n": 183945
       }
     ],
-    "empirical_half_life_s": 13339947.745664742,
-    "empirical_half_life": "154d",
+    "empirical_half_life_s": 6975229.783758318,
+    "empirical_half_life": "81d",
     "fitted": {
       "s0": 1.0,
-      "half_life_s": 15377220.778372334,
-      "half_life": "178d"
+      "half_life_s": 8243802.953073959,
+      "half_life": "95d"
     },
-    "shape_error": 0.2823444016808522,
+    "shape_error": 0.20060189249904067,
     "fitted_with_baseline": {
       "s0": 1.0,
-      "baseline": 0.39,
-      "half_life_s": 3690432.081789761,
+      "baseline": 0.27,
+      "half_life_s": 3679140.967441244,
       "half_life": "43d"
     },
-    "shape_error_with_baseline": 0.05010077807454966,
+    "shape_error_with_baseline": 0.06442728920824439,
     "guess": null,
     "brier_test": {
-      "fitted_half_life": 0.1491906073902384,
-      "fitted_half_life_with_baseline": 0.13339881793050762,
-      "constant_base_rate": 0.17774973370525718
+      "fitted_half_life": 0.14004794370528695,
+      "fitted_half_life_with_baseline": 0.13131676792365057,
+      "constant_base_rate": 0.2080934085184723
     },
     "reliability_test": [
       {
         "bin": "0.0\u20130.1",
-        "predicted": 0.025389064466921046,
-        "actual": 0.3784261626977785,
-        "n": 100112
+        "predicted": 0.033878823019599665,
+        "actual": 0.23852855123442585,
+        "n": 152095
       },
       {
-        "bin": "0.1\u20130.2",
-        "predicted": 0.15933946299307353,
-        "actual": 0.44831788396995365,
-        "n": 100112
+        "bin": "0.2\u20130.3",
+        "predicted": 0.2526925800639159,
+        "actual": 0.382069771974274,
+        "n": 76965
       },
       {
-        "bin": "0.4\u20130.5",
-        "predicted": 0.40017908080097364,
-        "actual": 0.5239431836343296,
-        "n": 100112
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5026853688580123,
+        "actual": 0.48843024461028195,
+        "n": 77184
       },
       {
         "bin": "0.6\u20130.7",
-        "predicted": 0.6325970919953503,
-        "actual": 0.6052121623781365,
-        "n": 100112
+        "predicted": 0.6306232962983411,
+        "actual": 0.5522026745375225,
+        "n": 77247
       },
       {
         "bin": "0.7\u20130.8",
-        "predicted": 0.7356811959840249,
-        "actual": 0.654147354962442,
-        "n": 100112
+        "predicted": 0.7971246413012266,
+        "actual": 0.6789802491172248,
+        "n": 77313
       },
       {
         "bin": "0.8\u20130.9",
-        "predicted": 0.8598793817873889,
-        "actual": 0.7519777848809334,
-        "n": 100112
+        "predicted": 0.8995919823862737,
+        "actual": 0.8037078695264321,
+        "n": 77349
       },
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9775000697947014,
-        "actual": 0.9519252722664902,
-        "n": 700784
+        "predicted": 0.9777396662813266,
+        "actual": 0.9601338994332539,
+        "n": 464229
       }
     ],
     "reliability_test_with_baseline": [
       {
-        "bin": "0.3\u20130.4",
-        "predicted": 0.36132075646273476,
-        "actual": 0.4502290767673539,
-        "n": 300336
+        "bin": "0.2\u20130.3",
+        "predicted": 0.2737032531791808,
+        "actual": 0.2867589277918449,
+        "n": 229060
       },
       {
         "bin": "0.4\u20130.5",
-        "predicted": 0.4950589991692679,
-        "actual": 0.6052121623781365,
-        "n": 100112
+        "predicted": 0.4294216441869412,
+        "actual": 0.48843024461028195,
+        "n": 77184
       },
       {
         "bin": "0.5\u20130.6",
-        "predicted": 0.5878381971418128,
-        "actual": 0.654147354962442,
-        "n": 100112
+        "predicted": 0.5354511244387719,
+        "actual": 0.5522026745375225,
+        "n": 77247
       },
       {
         "bin": "0.7\u20130.8",
-        "predicted": 0.7464390522343387,
-        "actual": 0.7519777848809334,
-        "n": 100112
+        "predicted": 0.7151515879769244,
+        "actual": 0.6789802491172248,
+        "n": 77313
       },
       {
         "bin": "0.8\u20130.9",
-        "predicted": 0.866063080548729,
-        "actual": 0.8483398593575195,
-        "n": 100112
+        "predicted": 0.8498339227660309,
+        "actual": 0.8037078695264321,
+        "n": 77349
       },
       {
         "bin": "0.9\u20131.0",
-        "predicted": 0.9691158664269806,
-        "actual": 0.9691895077513185,
-        "n": 600672
+        "predicted": 0.9654176283687236,
+        "actual": 0.9601338994332539,
+        "n": 464229
       }
     ]
   }

@@ -56,9 +56,7 @@ class ECBData(unittest.TestCase):
     def test_ended_series_has_no_late_observations(self):
         start = date(2000, 1, 3)
         ended = [(start + timedelta(days=i), 1.0 + i * 0.001) for i in range(20)]
-        continuing = [
-            (start + timedelta(days=i), 2.0 + i * 0.001) for i in range(900)
-        ]
+        continuing = [(start + timedelta(days=i), 2.0 + i * 0.001) for i in range(900)]
         old_start, old_lags = ecb_fx.START, ecb_fx.LAGS
         try:
             ecb_fx.START = start
@@ -77,7 +75,9 @@ class ECBData(unittest.TestCase):
         self.assertTrue(recorded_at)
         self.assertLessEqual(
             max(recorded_at),
-            datetime.combine(ended[-1][0], datetime.min.time(), timezone.utc).timestamp(),
+            datetime.combine(
+                ended[-1][0], datetime.min.time(), timezone.utc
+            ).timestamp(),
         )
 
 
