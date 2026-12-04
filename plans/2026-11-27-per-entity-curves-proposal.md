@@ -4,8 +4,8 @@ Date: 2026-11-27. Status: ACCEPTED (governor, 2026-12-03) with every
 recommendation: Q1 A, Q2 A, Q3 A, Q4 A, Q5 A, Q6 A. This is a proposal
 for a draft section, not draft text. Nothing in
 spec/draft-kumar-fid-00.md or the code changes until the governor
-accepts it. Decision 8 still holds: specified first, then vectors and
-tests, then code.
+accepts it. AGENTS.md Order of work and spec/README.md still govern:
+specified first, then vectors and tests, then code.
 
 ## Why
 
@@ -111,7 +111,7 @@ hold for any seeds. The proposed bounds are Q1.
 | Change-and-stay is not modelled | a fact that flips once and stays (b 0); 40 entities | the calibrator does not write per-entity curves unless asked (scope rule); if asked, no entity's b_e above 0.5 |
 
 The benchmark target (prediction error ≤ 0.02 for airport temperature
-and grid demand) is not proposed as an acceptance test. Decision 9 keeps
+and grid demand) is not proposed as an acceptance test. DECISION-009 keeps
 the benchmark as evidence about the model, not part of it. It would be
 the evidence the merge PR must show, as it was for richer curves.
 
@@ -177,7 +177,7 @@ the proposal accepts the recommendations unless you say otherwise.
 
 ## Order of work, if accepted
 
-1. Draft section (text from §1–§5), with Decision 8 updated and the
+1. Draft section (text from §1–§5), with DECISION-012 updated and the
    "not part of this document" note in Deviations removed. Docs PR.
 2. Vectors (`entity_lookup`, `entity_csv`) from generate.py, failing
    first.
