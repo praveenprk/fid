@@ -169,8 +169,12 @@ def main():
         )
         for group in ("all", "just_released", "quiet", "dormant")
     ]
+    used = {observation[0] for observation in obs["all"]}
+    no_stable_in_period = listed - skipped - len(used)
     extra = (
-        f"\nData: {len(crates):,} crates with stable releases, "
+        f"\nData: {listed:,} crates listed; {no_stable_in_period:,} had no "
+        f"stable release in the snapshot period and were left out; "
+        f"{len(used):,} used; "
         f"{len(obs['all']):,} observations; "
         f"{SNAPSHOTS[0].date()}–{SNAPSHOTS[-1].date()}. "
         f"{skipped} of {listed} crate histories skipped.\n"
