@@ -25,9 +25,12 @@ ignores age entirely.
 | Ship position (±1 km), moored or at anchor | `shipping_status: 4h` | **1.4 days** (fitted; 79% still within 1 km after 12 h) | same |
 | Flight schedule is true (source fidelity) | — | **77.9%** on time; 69.5–84.2% by airline, 68.1–85.8% by month | BTS, 7,079,061 US flights, all of 2024 |
 | Noise per flight leg (transform noise) | — | **0.045** per leg on average | same |
-| The latest version of package X is Y, just released | — | **29 days** (5% still latest after a year) | PyPI, 915 of the most downloaded packages, monthly snapshots 2015–2024, 1.0M observations |
-| The latest version of package X is Y, 30 days to 1 year old | — | **80 days** | same |
-| The latest version of package X is Y, no release for a year | — | **230 days**, decaying to 24% | same |
+| The latest version of package X is Y, just released | — | **30 days** | PyPI, 915 of the most downloaded packages, monthly snapshots 2015–2024, 1.0M observations |
+| The latest version of package X is Y, 30 days to 1 year old | — | **93 days** | same |
+| The latest version of package X is Y, no release for a year | — | **1.0 year**, 0.318 still correct after two years | same |
+| The latest version of npm package X is Y, just released | — | **29 days** | npm-high-impact ranking, 966 of 1,000 names with stable releases, monthly snapshots 2015–2024, 1.1M observations |
+| The latest version of npm package X is Y, 30 days to 1 year old | — | **158 days** | same |
+| The latest version of npm package X is Y, no new latest for a year | — | no measured half-life; 0.519 still correct after two years | same |
 | Hourly electricity demand in region R is D (±5%) | — | **1.9 hours**, then comes back daily: 62% still right at 24h against 19% at 12h; a small weekly echo (42% at 168h, 40% at 144h). The echo beats monotonic decay on held-out Brier but fails the shape and reliability checks, so it is not in the registry | EIA, 14 US balancing authorities, all of 2024, every lag to 14 days, 40.6M pairs |
 | The warnings of drug label X say Z | `drug_interaction: domain_specific` | **3.2 years** (2.1 years decaying to 23% with a baseline); 78% unchanged after a year, 38% after five. How long the text had been unchanged does not change the rate | DailyMed version history of 400 sampled US prescription labels, 2,277 versions; 173 labels with versions before Oct 2021, 113,410 observations |
 | LLM extraction from a document (transform noise) | `llm_extract: 0.20` | **0.000**: 0 errors in 4,800 field checks | generated company documents, Claude Opus 5.5 and Haiku 5.5, 200 documents per run |
@@ -66,8 +69,13 @@ tolerance ÷ speed (1 km at 12 knots ≈ 2.7 minutes). One half-life per
 information type, as `half-lives.yaml` assumes, is not enough. Software
 shows the same: "the latest version of X is Y" lasts 29 days when Y
 has just come out and 230 days when the package has been quiet for a
-year, 8× apart, and the state (the age of the latest release) is known
-at the moment the fact is stored.
+year, 8× apart. For the like-for-like quiet state, PyPI's measured
+half-life is 93 days and npm's is 158 days; their fitted half-lives are
+105 and 180 days. Just-released measurements are 30 and 29 days, with
+both fitted at 35 days. In the dormant state, PyPI falls below 50% at
+about a year (0.318 remains correct after two years), while npm is still
+at 0.519 after two years. The state (the age of the latest release) is
+known at the moment the fact is stored.
 
 **4. Transform noise is not independent.** fid multiplies per-step
 noise, which assumes steps are independent. After an on-time leg, the
@@ -163,6 +171,11 @@ July versus 85.8% in October. One number per source class is too coarse.
   Long reports, tables, scanned text or other languages may lose more.
   A summary that drops the fiscal month is not a bad summary; the
   number is what the summary loses for a later extraction.
+- npm's current deprecation status is applied to historical releases.
+  Ground truth is the highest stable version, not necessarily the latest
+  dist-tag npm installs; this definition difference may partly explain
+  the gap between npm and PyPI. npm metadata is a current view and may
+  omit unpublished versions.
 
 ## Running
 

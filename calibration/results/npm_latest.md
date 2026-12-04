@@ -211,4 +211,9 @@ Reliability on the held-out half, decay to baseline:
 | 0.8–0.9 | 0.884 | 0.884 | 12,842 |
 | 0.9–1.0 | 0.978 | 0.978 | 89,894 |
 
-Skipped 0 package entities during fetch.
+Skipped 0 package entities during fetch. 34 of 1,000 names had no stable
+release (966 used). Deprecation status is today's status, applied to
+historical releases. Ground truth is the highest stable version, not
+necessarily the latest dist-tag npm installs; that definition difference
+may partly explain the gap from PyPI. Registry metadata is a current view
+and may omit unpublished versions.
