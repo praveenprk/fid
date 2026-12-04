@@ -215,4 +215,4 @@ Reliability on the held-out half, decay to baseline:
 | 0.8–0.9 | 0.855 | 0.862 | 12,318 |
 | 0.9–1.0 | 0.981 | 0.982 | 36,954 |
 
-Data: 1,000 crates with stable releases, 891,514 observations; 2015-01-01–2024-10-01. 0 of 1000 crate histories skipped.
+Data: 1,000 crates listed; 30 had no stable release in the snapshot period and were left out; 970 used; 891,514 observations; 2015-01-01–2024-10-01. 0 of 1,000 crate histories skipped.
