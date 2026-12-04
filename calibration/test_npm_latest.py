@@ -27,6 +27,16 @@ class Versions(unittest.TestCase):
         self.assertLess(nl.version_key("1.9.99"), nl.version_key("1.10.0"))
 
 
+class Ranking(unittest.TestCase):
+    def test_parse_ranking_slices_quoted_names(self):
+        source = 'export default ["@scope/one", "two", \'three\'];'
+        self.assertEqual(nl.parse_ranking(source, 1, 2), ["two", "three"])
+
+    def test_parse_ranking_rejects_short_input(self):
+        with self.assertRaisesRegex(ValueError, "only 1 quoted package names"):
+            nl.parse_ranking('["one"]', 0, 3)
+
+
 class Timeline(unittest.TestCase):
     def setUp(self):
         data = {
@@ -72,6 +82,37 @@ class Timeline(unittest.TestCase):
         obs = nl.observations({"stable": [(old, "1.0.0")]})
         self.assertEqual(len(obs["all"]), len(nl.SNAPSHOTS) * len(nl.LAGS))
         self.assertTrue(all(correct for _, _, correct in obs["all"]))
+
+
+class Scoring(unittest.TestCase):
+    def test_held_out_brier_scores_inline_fixture(self):
+        observations = [
+            (entity, lag, correct)
+            for entity, outcomes in (
+                ("train-a", (True, True)),
+                ("train-b", (True, False)),
+                ("test-a", (True, False)),
+                ("test-b", (False, False)),
+            )
+            for lag, correct in zip((0, 10), outcomes)
+        ]
+        train_entities = {
+            entity for entity, _, _ in observations if fidcal.split_train(entity)
+        }
+        test_entities = {
+            entity for entity, _, _ in observations if not fidcal.split_train(entity)
+        }
+        self.assertTrue(train_entities)
+        self.assertTrue(test_entities)
+
+        tally = fidcal.as_tally(observations)
+        test_rows = [
+            correct
+            for entity, _, correct in observations
+            if not fidcal.split_train(entity)
+        ]
+        expected = sum((0.5 - correct) ** 2 for correct in test_rows) / len(test_rows)
+        self.assertEqual(fidcal.brier(lambda _lag: 0.5, tally, half=False), expected)
 
 
 if __name__ == "__main__":
