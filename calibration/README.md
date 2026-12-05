@@ -69,8 +69,10 @@ tolerance ÷ speed (1 km at 12 knots ≈ 2.7 minutes). One half-life per
 information type, as `half-lives.yaml` assumes, is not enough. Software
 shows the same: "the latest version of X is Y" lasts 29 days when Y
 has just come out and 230 days when the package has been quiet for a
-year, 8× apart. For the like-for-like quiet state, PyPI's measured
-half-life is 93 days and npm's is 158 days; their fitted half-lives are
+year, 8× apart. Those are fitted values. Measured values tell a different
+story: when just released, half-lives are 30 days on PyPI and 29 days on
+npm. In the quiet state, PyPI's measured half-life is 93 days and npm's is
+158 days; their fitted half-lives are
 105 and 180 days. Just-released measurements are 30 and 29 days, with
 both fitted at 35 days. In the dormant state, PyPI falls below 50% at
 about a year (0.318 remains correct after two years), while npm is still
