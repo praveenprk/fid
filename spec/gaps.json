@@ -8,7 +8,7 @@
  "entity-curves": [
   {
    "issue": 14,
-   "what": "per-entity model, estimation and shrinkage, time-based held-out evidence, deterministic order, uncertainty, opt-in, CSV output, fallback lookup, stamping flags and unchanged envelope"
+   "what": "entity lookup vectors are expected outputs only; no code consumes them yet. Non-finite entity values are a gap. Per-entity model, estimation and shrinkage, time-based held-out evidence, deterministic order, uncertainty, opt-in, CSV output, fallback lookup, stamping flags and unchanged envelope remain unimplemented"
   }
  ],
  "security": [
