@@ -8,7 +8,7 @@
  "entity-curves": [
   {
    "issue": 14,
-   "what": "per-entity model, estimation and shrinkage, time-based held-out evidence, deterministic order, uncertainty, opt-in, CSV output, fallback lookup, stamping flags and unchanged envelope; acceptance rows: no spread/no change, real spread/closer to truth, little history/state curve, and change-and-stay"
+   "what": "per-entity model, estimation and shrinkage, time-based held-out evidence, split and refit rule (70% of elapsed measured-time span for fitting; held-out remainder only determines retention; retained curves refit on all checks), deterministic order, uncertainty, opt-in, CSV output, fallback lookup, stamping flags and unchanged envelope; acceptance rows: no spread/no change, real spread/closer to truth, little history/state curve, and change-and-stay"
   }
  ],
  "security": [

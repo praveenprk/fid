@@ -707,10 +707,14 @@ If the between-entity covariance is not positive definite, every entity
 MUST receive the state's curve exactly. Entities MUST be processed in
 bytewise UTF-8 order.
 
-For held-out evidence, each entity's checks MUST be split by measured
-time: the first 70% fit the per-entity parameters and the remainder score
-them. Per-entity curves MUST be kept for a state only when the shrunk
-curves give a lower held-out Brier score than the state's curve.
+For held-out evidence, each entity's checks MUST be split by the elapsed
+measured-time span, not by the number of checks: the first 70% of that
+span is used for fitting and the remainder is held out for scoring
+(Q-011). The held-out remainder MUST be used only to decide whether to
+retain each entity curve. A retained curve MUST then be refit using all
+of that entity's checks before it is written. Per-entity curves MUST be
+kept for a state only when the shrunk curves give a lower held-out Brier
+score than the state's curve.
 Every written `b_e` and `r_e` MUST carry a 95% range.
 
 Per-entity output MUST be a separate CSV with columns, in this order:
@@ -904,8 +908,9 @@ Where the reference implementation does not yet do what this document
 says. Each is tracked by an issue {{ISSUES}} and is fixed in code, with
 its test vectors first.
 
-None is known. Requirements fid meets but no test vector yet proves are
-listed in `spec/gaps.json` and tracked in
+Per-entity curves are specified in {{entity-curves}} but are not yet
+implemented (#14). Other requirements fid meets but no test vector yet
+proves are listed in `spec/gaps.json` and tracked in
 [#16](https://github.com/praveenprk/fid/issues/16).
 
 Per-entity curves are specified in {{entity-curves}}. Their acceptance

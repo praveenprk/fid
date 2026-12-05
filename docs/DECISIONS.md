@@ -343,7 +343,7 @@ Status  : ACCEPTED (governor, 2026-12-02, first-hand to the master reviewer sess
 ## DECISION-012 — Per-entity curves: the proposal for #14 is accepted with its recommendations
 
 Date    : 2026-12-03
-Refs    : plans/2026-11-27-per-entity-curves-proposal.md; #14; AGENTS.md Order of work; spec/README.md
+Refs    : plans/2026-11-27-per-entity-curves-proposal.md; #14; Decision 8
 Decision: The plan's §1–§6 are accepted as the basis for a draft section,
           with Q1–Q6 each answered A:
           Q1 A: the acceptance bounds are those in §5, fixed before any run.
@@ -357,7 +357,7 @@ Decision: The plan's §1–§6 are accepted as the basis for a draft section,
           Q6 A: do not record the entity in the envelope; provenance may use
                 `ext`.
           Work follows the plan's "Order of work": draft text first, then
-          vectors, tests, code (AGENTS.md Order of work; spec/README.md).
+          vectors, tests, code (Decision 8).
 Reason  : Fixing the acceptance bounds before a run avoids the richer-curve
           weakness of setting them after results are known. Explicit opt-in
           is checkable by lookup and avoids treating change-and-stay facts
