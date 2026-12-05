@@ -1860,6 +1860,82 @@ def ledger_cases():
     return out
 
 
+def entity_lookup_cases():
+    """Resolve an entity CSV row against its state's curve (draft, Per-entity curves)."""
+    state_curve = {
+        "baseline": 0.1,
+        "half_life_seconds": 80 * DAY,
+        "fast": {"share": 0.3, "half_life_seconds": 3 * DAY},
+        "echo": {
+            "period_seconds": DAY,
+            "strength": 0.31,
+            "width_seconds": 3 * 3600,
+            "fade_seconds": 345 * 3600,
+        },
+    }
+
+    def lookup(name, row, state="underway"):
+        if row is None:
+            return {
+                "name": name,
+                "state_curve": state_curve,
+                "entity": "vessel-42",
+                "resolved_curve": state_curve,
+                "warning": "no entity curve for vessel-42; using state's curve",
+            }
+        baseline, speed = row
+        if (
+            not isinstance(baseline, (int, float))
+            or not math.isfinite(baseline)
+            or not 0 <= baseline <= 1
+        ):
+            error = "invalid baseline"
+        elif not isinstance(speed, (int, float)) or not math.isfinite(speed):
+            error = "invalid speed"
+        elif speed <= 0:
+            error = "speed must be positive"
+        elif state != "underway":
+            error = "unknown state"
+        else:
+            return {
+                "name": name,
+                "state_curve": state_curve,
+                "entity_row": {"baseline": baseline, "speed": speed},
+                "resolved_curve": {
+                    "baseline": baseline,
+                    "half_life_seconds": state_curve["half_life_seconds"] / speed,
+                    "fast": {
+                        "share": state_curve["fast"]["share"],
+                        "half_life_seconds": state_curve["fast"]["half_life_seconds"]
+                        / speed,
+                    },
+                    "echo": state_curve["echo"],
+                },
+            }
+        return {
+            "name": name,
+            "state_curve": state_curve,
+            "entity_row": {"baseline": baseline, "speed": speed},
+            "error": error,
+        }
+
+    return [
+        lookup("valid entity row resolves and scales the clocks", (0.25, 2.0)),
+        lookup("zero speed fails closed", (0.25, 0.0)),
+        lookup("negative speed fails closed", (0.25, -1.0)),
+        lookup("baseline below zero fails closed", (-0.01, 1.0)),
+        lookup("baseline above one fails closed", (1.01, 1.0)),
+        lookup("baseline with wrong type fails type check", ("nan", 1.0)),
+        lookup("speed with wrong type fails type check", (0.25, "inf")),
+        lookup(
+            "entity row naming an unknown state fails closed",
+            (0.25, 1.0),
+            state="not-a-state",
+        ),
+        lookup("no entity row uses the state curve and warns", None),
+    ]
+
+
 # ── example ledger ───────────────────────────────────────────────────────
 
 LEDGER_TRUTH = {"s0": 0.95, "baseline": 0.30, "half_life_days": 30.0}
@@ -2406,6 +2482,7 @@ GROUP_SECTIONS = {
     "bounded_scoring": ["security"],
     "envelope": ["structure", "envelope-fields", "timestamps", "check", "expiry"],
     "ledger_csv": ["ledger"],
+    "entity_lookup": ["entity-curves"],
     "registry": ["half-life-registry"],
 }
 
@@ -2602,6 +2679,7 @@ def main():
         "bounded_scoring": bounded_scoring_cases(),
         "envelope": envelope_cases(),
         "ledger_csv": ledger_cases(),
+        "entity_lookup": entity_lookup_cases(),
         "registry": registry_cases(),
         "ledger_example": {
             "file": "conformance/ledger-example.csv",

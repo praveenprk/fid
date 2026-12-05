@@ -6061,5 +6061,256 @@
   "sections": [
    "calibrator"
   ]
- }
+ },
+ "entity_lookup": [
+  {
+   "name": "valid entity row resolves and scales the clocks",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 2.0
+   },
+   "resolved_curve": {
+    "baseline": 0.25,
+    "half_life_seconds": 3456000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 129600.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "zero speed fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 0.0
+   },
+   "error": "speed must be positive",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "negative speed fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": -1.0
+   },
+   "error": "speed must be positive",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline below zero fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": -0.01,
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline above one fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 1.01,
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline with wrong type fails type check",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": "nan",
+    "speed": 1.0
+   },
+   "error": "invalid baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "speed with wrong type fails type check",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": "inf"
+   },
+   "error": "invalid speed",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "entity row naming an unknown state fails closed",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity_row": {
+    "baseline": 0.25,
+    "speed": 1.0
+   },
+   "error": "unknown state",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "no entity row uses the state curve and warns",
+   "state_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "entity": "vessel-42",
+   "resolved_curve": {
+    "baseline": 0.1,
+    "half_life_seconds": 6912000.0,
+    "fast": {
+     "share": 0.3,
+     "half_life_seconds": 259200.0
+    },
+    "echo": {
+     "period_seconds": 86400.0,
+     "strength": 0.31,
+     "width_seconds": 10800,
+     "fade_seconds": 1242000
+    }
+   },
+   "warning": "no entity curve for vessel-42; using state's curve",
+   "sections": [
+    "entity-curves"
+   ]
+  }
+ ]
 }
