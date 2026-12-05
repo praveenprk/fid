@@ -346,23 +346,19 @@ Reliability on the held-out half, decay to baseline:
 
 ### Interpretation and limitations
 
-The corrected decay-to-zero fits are 3.2y (new), 3.0y (settled), and 4.1y
-(long); the with-baseline fits are 3.2y, 2.7y, and 2.5y respectively. The
-held-out Brier scores are effectively tied for new and settled; with-baseline
-is slightly better for long (0.2032 vs 0.2047). The fits do not give a
-consistent tenure ordering: long has the longest decay-to-zero estimate but
-the shortest with-baseline estimate. These results do not establish that
-longer-tenure facts last longer.
-
-Relative to the previously committed results, fitted half-lives (decay to
-zero / with baseline) changed as follows:
-
-| Group | Previous | Corrected |
-|---|---|---|
-| All snapshots | 3.8y / 2.3y | 3.3y / 2.8y |
-| New | 3.7y / 2.6y | 3.2y / 3.2y |
-| Settled | 3.5y / 2.2y | 3.0y / 2.7y |
-| Long | 4.5y / 2.4y | 4.1y / 2.5y |
+For new, settled, and long tenures, the fitted decay-to-zero half-lives are
+3.2y, 3.0y, and
+4.1y; with-baseline half-lives are
+3.2y, 2.7y,
+and 2.5y. The held-out Brier scores are
+0.1849 vs
+0.1849 for new,
+0.1886 vs
+0.1885 for settled, and
+0.2047 vs
+0.2032 for long (decay-to-zero
+vs with-baseline). The fitted tenure ordering is not consistent between the two
+models. These results do not establish that longer-tenure facts last longer.
 
 Each country-snapshot contributes observations at up to 41 lags. Those
 observations are correlated, so the effective sample is far smaller than the

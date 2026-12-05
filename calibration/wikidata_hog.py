@@ -101,6 +101,16 @@ def snapshots(tenure_data):
     ]
 
 
+def latest_date(tenure_data):
+    return max(
+        date
+        for spans in tenure_data.values()
+        for _, start, end in spans
+        for date in (start, end)
+        if date is not None
+    )
+
+
 def state(age):
     if age < NEW:
         return "new"
@@ -113,14 +123,7 @@ def observations(tenure_data, snapshot_dates=None, as_of=None):
     """Observations grouped by state and all; ambiguous/empty snapshots count as skipped."""
     snapshot_dates = snapshot_dates or snapshots(tenure_data)
     if as_of is None:
-        dates = [
-            date
-            for spans in tenure_data.values()
-            for _, start, end in spans
-            for date in (start, end)
-            if date is not None
-        ]
-        as_of = max(dates)
+        as_of = latest_date(tenure_data)
     out = {"all": [], "new": [], "settled": [], "long": []}
     skipped_countries = set()
     for country, spans in tenure_data.items():
@@ -158,14 +161,7 @@ def main():
     try:
         as_of = datetime.fromtimestamp(os.path.getmtime(cache_path), timezone.utc)
     except OSError:
-        dates = [
-            date
-            for spans in tenures(rows).values()
-            for _, start, end in spans
-            for date in (start, end)
-            if date is not None
-        ]
-        as_of = max(dates)
+        as_of = latest_date(tenures(rows))
     fidcal.log(f"{len(rows):,} head-of-government statements from Wikidata")
     tenure_data = tenures(rows)
     obs, skipped = observations(tenure_data, as_of=as_of)
@@ -191,27 +187,33 @@ def main():
     ]
     for result in results:
         result["as_of"] = as_of.isoformat()
-    conclusions = """
+    by_group = dict(zip(("all", "new", "settled", "long"), results))
+    new, settled, long = (by_group[group] for group in ("new", "settled", "long"))
+    zero_lives = [result["fitted"]["half_life_s"] for result in (new, settled, long)]
+    baseline_lives = [
+        result["fitted_with_baseline"]["half_life_s"] for result in (new, settled, long)
+    ]
+    ordering_consistent = sorted(range(3), key=zero_lives.__getitem__) == sorted(
+        range(3), key=baseline_lives.__getitem__
+    )
+    ordering = "consistent" if ordering_consistent else "not consistent"
+    conclusions = f"""
 
 ### Interpretation and limitations
 
-The corrected decay-to-zero fits are 3.2y (new), 3.0y (settled), and 4.1y
-(long); the with-baseline fits are 3.2y, 2.7y, and 2.5y respectively. The
-held-out Brier scores are effectively tied for new and settled; with-baseline
-is slightly better for long (0.2032 vs 0.2047). The fits do not give a
-consistent tenure ordering: long has the longest decay-to-zero estimate but
-the shortest with-baseline estimate. These results do not establish that
-longer-tenure facts last longer.
-
-Relative to the previously committed results, fitted half-lives (decay to
-zero / with baseline) changed as follows:
-
-| Group | Previous | Corrected |
-|---|---|---|
-| All snapshots | 3.8y / 2.3y | 3.3y / 2.8y |
-| New | 3.7y / 2.6y | 3.2y / 3.2y |
-| Settled | 3.5y / 2.2y | 3.0y / 2.7y |
-| Long | 4.5y / 2.4y | 4.1y / 2.5y |
+For new, settled, and long tenures, the fitted decay-to-zero half-lives are
+{new["fitted"]["half_life"]}, {settled["fitted"]["half_life"]}, and
+{long["fitted"]["half_life"]}; with-baseline half-lives are
+{new["fitted_with_baseline"]["half_life"]}, {settled["fitted_with_baseline"]["half_life"]},
+and {long["fitted_with_baseline"]["half_life"]}. The held-out Brier scores are
+{new["brier_test"]["fitted_half_life"]:.4f} vs
+{new["brier_test"]["fitted_half_life_with_baseline"]:.4f} for new,
+{settled["brier_test"]["fitted_half_life"]:.4f} vs
+{settled["brier_test"]["fitted_half_life_with_baseline"]:.4f} for settled, and
+{long["brier_test"]["fitted_half_life"]:.4f} vs
+{long["brier_test"]["fitted_half_life_with_baseline"]:.4f} for long (decay-to-zero
+vs with-baseline). The fitted tenure ordering is {ordering} between the two
+models. These results do not establish that longer-tenure facts last longer.
 
 Each country-snapshot contributes observations at up to 41 lags. Those
 observations are correlated, so the effective sample is far smaller than the
