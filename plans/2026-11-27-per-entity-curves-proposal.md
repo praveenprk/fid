@@ -111,8 +111,9 @@ hold for any seeds. The proposed bounds are Q1.
 | Change-and-stay is not modelled | a fact that flips once and stays (b 0); 40 entities | the calibrator does not write per-entity curves unless asked (scope rule); if asked, no entity's b_e above 0.5 |
 
 The benchmark target (prediction error ≤ 0.02 for airport temperature
-and grid demand) is not proposed as an acceptance test. DECISION-009 keeps
-the benchmark as evidence about the model, not part of it. It would be
+and grid demand) is not proposed as an acceptance test. The draft's
+Decision Record, item 9, keeps the benchmark as evidence about the model,
+not part of it. It would be
 the evidence the merge PR must show, as it was for richer curves.
 
 ## 6. Vectors
@@ -177,7 +178,8 @@ the proposal accepts the recommendations unless you say otherwise.
 
 ## Order of work, if accepted
 
-1. Draft section (text from §1–§5), with DECISION-012 updated and the
+1. Draft section (text from §1–§5), with the draft's Decision Record,
+   item 8, updated and the
    "not part of this document" note in Deviations removed. Docs PR.
 2. Vectors (`entity_lookup`, `entity_csv`) from generate.py, failing
    first.

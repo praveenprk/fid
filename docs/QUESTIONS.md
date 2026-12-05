@@ -210,8 +210,6 @@ Options  : A — Take 70% of checks in measured-time order, use the first
                to retain entity curves, then refit retained curves on all
                checks before writing them.
 Recommend: C, because it preserves a forward-in-time held-out test while
-           using all available evidence for the written estimates. This is
-           a recommendation, not a draft decision; the governor must decide
-           both the split unit and whether to refit.
+           using all available evidence for the written estimates.
 Raised by: #14, per-entity section clarification
-Status   : OPEN
+Status   : ANSWERED (governor, 2026-12-05, review on PR #141): C, as recommended
