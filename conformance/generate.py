@@ -1866,7 +1866,12 @@ def entity_lookup_cases():
         "baseline": 0.1,
         "half_life_seconds": 80 * DAY,
         "fast": {"share": 0.3, "half_life_seconds": 3 * DAY},
-        "echo": {"period_seconds": DAY, "strength": 0.31, "width_seconds": 3 * 3600, "fade_seconds": 345 * 3600},
+        "echo": {
+            "period_seconds": DAY,
+            "strength": 0.31,
+            "width_seconds": 3 * 3600,
+            "fade_seconds": 345 * 3600,
+        },
     }
 
     def lookup(name, row, state="underway"):
@@ -1879,7 +1884,11 @@ def entity_lookup_cases():
                 "warning": "no entity curve for vessel-42; using state's curve",
             }
         baseline, speed = row
-        if not isinstance(baseline, (int, float)) or not math.isfinite(baseline) or not 0 <= baseline <= 1:
+        if (
+            not isinstance(baseline, (int, float))
+            or not math.isfinite(baseline)
+            or not 0 <= baseline <= 1
+        ):
             error = "invalid baseline"
         elif not isinstance(speed, (int, float)) or not math.isfinite(speed):
             error = "invalid speed"
@@ -1897,7 +1906,8 @@ def entity_lookup_cases():
                     "half_life_seconds": state_curve["half_life_seconds"] / speed,
                     "fast": {
                         "share": state_curve["fast"]["share"],
-                        "half_life_seconds": state_curve["fast"]["half_life_seconds"] / speed,
+                        "half_life_seconds": state_curve["fast"]["half_life_seconds"]
+                        / speed,
                     },
                     "echo": state_curve["echo"],
                 },
@@ -1915,8 +1925,8 @@ def entity_lookup_cases():
         lookup("negative speed fails closed", (0.25, -1.0)),
         lookup("baseline below zero fails closed", (-0.01, 1.0)),
         lookup("baseline above one fails closed", (1.01, 1.0)),
-        lookup("non-finite baseline fails closed", ("nan", 1.0)),
-        lookup("non-finite speed fails closed", (0.25, "inf")),
+        lookup("baseline with wrong type fails type check", ("nan", 1.0)),
+        lookup("speed with wrong type fails type check", (0.25, "inf")),
         lookup("entity row naming an unknown state fails closed", (0.25, 1.0), state="moored"),
         lookup("no entity row uses the state curve and warns", None),
     ]
