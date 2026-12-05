@@ -339,3 +339,24 @@ Reliability on the held-out half, decay to baseline:
 | 0.7–0.8 | 0.750 | 0.787 | 1,656 |
 | 0.8–0.9 | 0.852 | 0.880 | 2,484 |
 | 0.9–1.0 | 0.973 | 0.979 | 1,656 |
+
+### Interpretation and limitations
+
+The decay-to-zero fits are 3.7y (new), 3.5y (settled), and 4.5y (long);
+the with-baseline fits are 2.6y, 2.2y, and 2.4y respectively. The decay-to-zero
+fit has a worse held-out Brier score in every group (0.2024 vs 0.2011,
+0.2090 vs 0.2066, and 0.2147 vs 0.2122). The apparent ordering from the
+decay-to-zero fit reverses under the with-baseline fit, so these results do
+not establish that longer-tenure facts last longer.
+
+Each country-snapshot contributes observations at up to 41 lags. Those
+observations are correlated, so the effective sample is far smaller than the
+observation counts shown above; no confidence interval is given. A later date
+with zero or multiple covering statements is counted as not still correct,
+whereas a baseline date with zero or multiple covering statements is excluded.
+This asymmetric coverage rule can bias the measured decay.
+
+The committed aggregate contains 165 usable countries (the `all snapshots`
+entity count). The original run did not persist the raw statement count or
+the number of excluded countries, so those two counts cannot be recovered
+from these aggregates.

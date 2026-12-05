@@ -7,12 +7,18 @@ date if that same statement still covers it.
 
 Snapshots are 1 January and 1 July, 1990 through two years before the newest
 start date in the data. Lags match wikidata_ceo.py: quarterly through ten years.
+Later dates with zero or multiple covering statements are scored as not still
+correct, while a zero- or multiple-covering baseline snapshot is excluded.
+This asymmetric coverage rule can bias the measured decay.
 
 States: new (tenure under one year), settled (one to five years), long (over
 five years). Snapshots with no statement or multiple covering statements are
 excluded. Undated or malformed statements are excluded; an open-ended tenure
 is bounded by the next recorded start, as in wikidata_ceo.py. Wikidata's
 coverage and date quality limit the result; this is not a census of governments.
+Each country-snapshot contributes up to 41 lag observations, which are
+correlated; the effective sample is far smaller than the observation count.
+No confidence interval is given.
 
 Usage: python3 wikidata_hog.py
 """
