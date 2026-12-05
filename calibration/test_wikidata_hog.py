@@ -49,7 +49,9 @@ class Tenures(unittest.TestCase):
     def test_observations_unique_coverage_and_state(self):
         data = wh.tenures([row("country", "first", -600), row("country", "second", 0)])
         dates = [BASE + timedelta(days=30), BASE + timedelta(days=400)]
-        result, skipped = wh.observations(data, dates)
+        result, skipped = wh.observations(
+            data, dates, as_of=dates[-1] + timedelta(seconds=wh.LAGS[-1])
+        )
         self.assertEqual(len(result["all"]), 2 * len(wh.LAGS))
         self.assertEqual(len(result["new"]), len(wh.LAGS))
         self.assertEqual(len(result["settled"]), len(wh.LAGS))
@@ -64,6 +66,13 @@ class Tenures(unittest.TestCase):
         )
         self.assertEqual(result["all"], [])
         self.assertEqual(skipped, {"country"})
+
+    def test_open_ended_head_is_not_scored_after_as_of(self):
+        data = {"country": [("head", BASE, None)]}
+        result, skipped = wh.observations(data, [BASE], as_of=BASE + timedelta(days=1))
+        self.assertEqual(skipped, set())
+        self.assertEqual(len(result["all"]), 1)
+        self.assertTrue(result["all"][0][2])
 
 
 if __name__ == "__main__":
