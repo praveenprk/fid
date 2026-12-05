@@ -1927,7 +1927,11 @@ def entity_lookup_cases():
         lookup("baseline above one fails closed", (1.01, 1.0)),
         lookup("baseline with wrong type fails type check", ("nan", 1.0)),
         lookup("speed with wrong type fails type check", (0.25, "inf")),
-        lookup("entity row naming an unknown state fails closed", (0.25, 1.0), state="moored"),
+        lookup(
+            "entity row naming an unknown state fails closed",
+            (0.25, 1.0),
+            state="not-a-state",
+        ),
         lookup("no entity row uses the state curve and warns", None),
     ]
 
