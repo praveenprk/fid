@@ -1921,8 +1921,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 1553.4524736494695,
-   "cost": 0.011146763351484394,
+   "seconds": 1553.4523859422802,
+   "cost": 0.011146763351484481,
    "sections": [
     "staleness",
     "tolerances"
@@ -1937,8 +1937,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 16149.094426197064,
-   "cost": 0.10936370740476345,
+   "seconds": 16149.095432978627,
+   "cost": 0.10936370740476353,
    "sections": [
     "staleness",
     "tolerances"
@@ -1972,8 +1972,8 @@
    },
    "echo": null,
    "shape": null,
-   "seconds": 15018.605641819848,
-   "cost": 0.011577111283744508,
+   "seconds": 15018.605982397303,
+   "cost": 0.01157711128374447,
    "sections": [
     "staleness",
     "tolerances"
@@ -1988,8 +1988,8 @@
    "fast": null,
    "echo": null,
    "shape": null,
-   "seconds": 12659.082576930592,
-   "cost": 0.06368336479051606,
+   "seconds": 12659.082576931312,
+   "cost": 0.0636833647905159,
    "sections": [
     "staleness",
     "tolerances"
@@ -2009,7 +2009,7 @@
     "fade": "345h"
    },
    "shape": null,
-   "seconds": 1653.264535758854,
+   "seconds": 1653.264538293901,
    "cost": 0.10387973362532948,
    "sections": [
     "staleness",
@@ -2025,8 +2025,8 @@
    "fast": null,
    "echo": null,
    "shape": 3.0,
-   "seconds": 101.77198905640135,
-   "cost": 0.11422036717650749,
+   "seconds": 101.7719894134881,
+   "cost": 0.11422036717650745,
    "sections": [
     "staleness",
     "tolerances"
@@ -2044,8 +2044,8 @@
    },
    "echo": null,
    "shape": 2.5,
-   "seconds": 109.17902944341803,
-   "cost": 0.11256207972272651,
+   "seconds": 109.17903135323104,
+   "cost": 0.1125620797227266,
    "sections": [
     "staleness",
     "tolerances"
@@ -2080,7 +2080,7 @@
    },
    "echo": null,
    "shape": null,
-   "seconds": 142602.9433136117,
+   "seconds": 142602.94331361173,
    "sections": [
     "staleness",
     "tolerances"
@@ -2128,7 +2128,7 @@
    "fast": null,
    "echo": null,
    "shape": 3.0,
-   "seconds": 122.6424689439095,
+   "seconds": 122.64246894390956,
    "sections": [
     "staleness",
     "tolerances"
@@ -3066,8 +3066,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:25:53.452Z",
-   "seconds": 1553.4524736494695,
-   "cost": 0.011146763351484394,
+   "seconds": 1553.4523859422802,
+   "cost": 0.011146763351484481,
    "sections": [
     "recheck"
    ]
@@ -3079,9 +3079,9 @@
    "staleness": null,
    "floor": null,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.094Z",
-   "seconds": 16149.094426197064,
-   "cost": 0.10936370740476345,
+   "recheck_at": "2026-01-01T04:29:09.095Z",
+   "seconds": 16149.095432978627,
+   "cost": 0.10936370740476353,
    "sections": [
     "recheck"
    ]
@@ -3106,8 +3106,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T04:10:18.606Z",
-   "seconds": 15018.605641819848,
-   "cost": 0.011577111283744508,
+   "seconds": 15018.605982397303,
+   "cost": 0.01157711128374447,
    "sections": [
     "recheck"
    ]
@@ -3120,8 +3120,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T03:30:59.083Z",
-   "seconds": 12659.082576930592,
-   "cost": 0.06368336479051606,
+   "seconds": 12659.082576931312,
+   "cost": 0.0636833647905159,
    "sections": [
     "recheck"
    ]
@@ -3134,7 +3134,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:27:33.265Z",
-   "seconds": 1653.264535758854,
+   "seconds": 1653.264538293901,
    "cost": 0.10387973362532948,
    "sections": [
     "recheck"
@@ -3148,8 +3148,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:01:41.772Z",
-   "seconds": 101.77198905640135,
-   "cost": 0.11422036717650749,
+   "seconds": 101.7719894134881,
+   "cost": 0.11422036717650745,
    "sections": [
     "recheck"
    ]
@@ -3162,8 +3162,8 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:01:49.179Z",
-   "seconds": 109.17902944341803,
-   "cost": 0.11256207972272651,
+   "seconds": 109.17903135323104,
+   "cost": 0.1125620797227266,
    "sections": [
     "recheck"
    ]
@@ -3189,7 +3189,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-02T15:36:42.943Z",
-   "seconds": 142602.9433136117,
+   "seconds": 142602.94331361173,
    "sections": [
     "recheck"
    ]
@@ -3227,7 +3227,7 @@
    "floor": null,
    "exact": false,
    "recheck_at": "2026-01-01T00:02:02.642Z",
-   "seconds": 122.6424689439095,
+   "seconds": 122.64246894390956,
    "sections": [
     "recheck"
    ]
@@ -3251,9 +3251,9 @@
    "staleness": null,
    "floor": 0.2,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.094Z",
-   "seconds": 16149.094426197064,
-   "cost": 0.10936370740476345,
+   "recheck_at": "2026-01-01T04:29:09.095Z",
+   "seconds": 16149.095432978627,
+   "cost": 0.10936370740476353,
    "sections": [
     "recheck"
    ]
@@ -3394,9 +3394,9 @@
    "staleness": null,
    "floor": null,
    "exact": false,
-   "recheck_at": "2026-01-01T04:29:09.094Z",
-   "seconds": 16149.094426197064,
-   "cost": 0.10936370740476345,
+   "recheck_at": "2026-01-01T04:29:09.095Z",
+   "seconds": 16149.095432978627,
+   "cost": 0.10936370740476353,
    "sections": [
     "recheck"
    ]
@@ -5875,6 +5875,193 @@
    ]
   }
  ],
+ "registry": [
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "plain",
+   "state": null,
+   "spec": {
+    "half_life": "1y",
+    "baseline": null,
+    "source_fidelity": null,
+    "echo": null,
+    "fast": null,
+    "shape": null
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "typed",
+   "state": null,
+   "spec": {
+    "half_life": "2.9h",
+    "baseline": 0.73,
+    "source_fidelity": null,
+    "echo": null,
+    "fast": null,
+    "shape": null
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "shaped",
+   "state": null,
+   "spec": {
+    "half_life": "1h",
+    "baseline": 0.2,
+    "source_fidelity": 0.9,
+    "echo": null,
+    "fast": null,
+    "shape": 2.0
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "shaped",
+   "state": "bare",
+   "spec": {
+    "half_life": "30m",
+    "baseline": null,
+    "source_fidelity": null,
+    "echo": null,
+    "fast": null,
+    "shape": null
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "shaped",
+   "state": "full",
+   "spec": {
+    "half_life": "10m",
+    "baseline": 0.05,
+    "source_fidelity": null,
+    "echo": null,
+    "fast": null,
+    "shape": 3.0
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "stateful",
+   "state": "b",
+   "spec": {
+    "half_life": "2d",
+    "baseline": null,
+    "source_fidelity": null,
+    "echo": null,
+    "fast": {
+     "share": 0.3,
+     "half_life": "1d"
+    },
+    "shape": null
+   },
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "nope",
+   "state": null,
+   "error": "unknown type",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "stateful",
+   "state": null,
+   "error": "needs a state",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "plain",
+   "state": "a",
+   "error": "type has no states",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
+   "type": "stateful",
+   "state": "zzz",
+   "error": "unknown state",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"x\": {\"half_life\": \"1d\", \"colour\": 1}}",
+   "type": "x",
+   "state": null,
+   "error": "unknown key",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"x\": {\"states\": {\"a\": {\"half_life\": \"1d\", \"states\": {\"b\": \"1h\"}}}}}",
+   "type": "x",
+   "state": "a",
+   "error": "a state with states",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"x\": {\"half_life\": \"1d\", \"shape\": 2.0, \"states\": {\"a\": \"0d\"}}}",
+   "type": "x",
+   "state": "a",
+   "error": "zero half-life",
+   "sections": [
+    "half-life-registry"
+   ]
+  },
+  {
+   "registry": "{\"x\": {\"half_life\": \"1d\", \"fast\": {\"share\": 0.3, \"half_life\": \"2d\"}}}",
+   "type": "x",
+   "state": null,
+   "error": "fast clock not shorter",
+   "sections": [
+    "half-life-registry"
+   ]
+  }
+ ],
+ "ledger_example": {
+  "file": "conformance/ledger-example.csv",
+  "type": "company_ceo",
+  "truth": {
+   "s0": 0.95,
+   "baseline": 0.3,
+   "half_life_days": 30.0
+  },
+  "half_life_within": 0.1,
+  "baseline_within": 0.05,
+  "sections": [
+   "calibrator"
+  ]
+ },
  "entity_lookup": [
   {
    "name": "valid entity row resolves and scales the clocks",
@@ -6125,192 +6312,5 @@
     "entity-curves"
    ]
   }
- ],
- "registry": [
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "plain",
-   "state": null,
-   "spec": {
-    "half_life": "1y",
-    "baseline": null,
-    "source_fidelity": null,
-    "echo": null,
-    "fast": null,
-    "shape": null
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "typed",
-   "state": null,
-   "spec": {
-    "half_life": "2.9h",
-    "baseline": 0.73,
-    "source_fidelity": null,
-    "echo": null,
-    "fast": null,
-    "shape": null
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "shaped",
-   "state": null,
-   "spec": {
-    "half_life": "1h",
-    "baseline": 0.2,
-    "source_fidelity": 0.9,
-    "echo": null,
-    "fast": null,
-    "shape": 2.0
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "shaped",
-   "state": "bare",
-   "spec": {
-    "half_life": "30m",
-    "baseline": null,
-    "source_fidelity": null,
-    "echo": null,
-    "fast": null,
-    "shape": null
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "shaped",
-   "state": "full",
-   "spec": {
-    "half_life": "10m",
-    "baseline": 0.05,
-    "source_fidelity": null,
-    "echo": null,
-    "fast": null,
-    "shape": 3.0
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "stateful",
-   "state": "b",
-   "spec": {
-    "half_life": "2d",
-    "baseline": null,
-    "source_fidelity": null,
-    "echo": null,
-    "fast": {
-     "share": 0.3,
-     "half_life": "1d"
-    },
-    "shape": null
-   },
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "nope",
-   "state": null,
-   "error": "unknown type",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "stateful",
-   "state": null,
-   "error": "needs a state",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "plain",
-   "state": "a",
-   "error": "type has no states",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
-   "type": "stateful",
-   "state": "zzz",
-   "error": "unknown state",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"x\": {\"half_life\": \"1d\", \"colour\": 1}}",
-   "type": "x",
-   "state": null,
-   "error": "unknown key",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"x\": {\"states\": {\"a\": {\"half_life\": \"1d\", \"states\": {\"b\": \"1h\"}}}}}",
-   "type": "x",
-   "state": "a",
-   "error": "a state with states",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"x\": {\"half_life\": \"1d\", \"shape\": 2.0, \"states\": {\"a\": \"0d\"}}}",
-   "type": "x",
-   "state": "a",
-   "error": "zero half-life",
-   "sections": [
-    "half-life-registry"
-   ]
-  },
-  {
-   "registry": "{\"x\": {\"half_life\": \"1d\", \"fast\": {\"share\": 0.3, \"half_life\": \"2d\"}}}",
-   "type": "x",
-   "state": null,
-   "error": "fast clock not shorter",
-   "sections": [
-    "half-life-registry"
-   ]
-  }
- ],
- "ledger_example": {
-  "file": "conformance/ledger-example.csv",
-  "type": "company_ceo",
-  "truth": {
-   "s0": 0.95,
-   "baseline": 0.3,
-   "half_life_days": 30.0
-  },
-  "half_life_within": 0.1,
-  "baseline_within": 0.05,
-  "sections": [
-   "calibrator"
-  ]
- }
+ ]
 }
