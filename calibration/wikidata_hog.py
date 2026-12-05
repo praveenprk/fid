@@ -7,6 +7,9 @@ date if that same statement still covers it.
 
 Snapshots are 1 January and 1 July, 1990 through two years before the newest
 start date in the data. Lags match wikidata_ceo.py: quarterly through ten years.
+Observations after the cache file's modification time (the data as-of date)
+are excluded. If that timestamp is unavailable, the newest start or end date
+in the data is used as the as-of date.
 Later dates with zero or multiple covering statements are scored as not still
 correct, while a zero- or multiple-covering baseline snapshot is excluded.
 This asymmetric coverage rule can bias the measured decay.
@@ -106,9 +109,18 @@ def state(age):
     return "long"
 
 
-def observations(tenure_data, snapshot_dates=None):
+def observations(tenure_data, snapshot_dates=None, as_of=None):
     """Observations grouped by state and all; ambiguous/empty snapshots count as skipped."""
     snapshot_dates = snapshot_dates or snapshots(tenure_data)
+    if as_of is None:
+        dates = [
+            date
+            for spans in tenure_data.values()
+            for _, start, end in spans
+            for date in (start, end)
+            if date is not None
+        ]
+        as_of = max(dates)
     out = {"all": [], "new": [], "settled": [], "long": []}
     skipped_countries = set()
     for country, spans in tenure_data.items():
@@ -125,6 +137,8 @@ def observations(tenure_data, snapshot_dates=None):
             category = state((snapshot - start).total_seconds())
             for lag in LAGS:
                 at = snapshot + timedelta(seconds=lag)
+                if at > as_of:
+                    continue
                 later = [
                     name
                     for name, later_start, later_end in spans
@@ -138,10 +152,23 @@ def observations(tenure_data, snapshot_dates=None):
 
 
 def main():
-    rows = fetch(fidcal.default_cache_dir())
+    cache_dir = fidcal.default_cache_dir()
+    cache_path = os.path.join(cache_dir, "wikidata", "heads_of_government.json")
+    rows = fetch(cache_dir)
+    try:
+        as_of = datetime.fromtimestamp(os.path.getmtime(cache_path), timezone.utc)
+    except OSError:
+        dates = [
+            date
+            for spans in tenures(rows).values()
+            for _, start, end in spans
+            for date in (start, end)
+            if date is not None
+        ]
+        as_of = max(dates)
     fidcal.log(f"{len(rows):,} head-of-government statements from Wikidata")
     tenure_data = tenures(rows)
-    obs, skipped = observations(tenure_data)
+    obs, skipped = observations(tenure_data, as_of=as_of)
     fidcal.log(
         f"{len(tenure_data):,} countries; {len(skipped):,} excluded for at least one snapshot"
     )
@@ -162,7 +189,42 @@ def main():
         )
         for group in ("all", "new", "settled", "long")
     ]
-    fidcal.write_results(results, "wikidata_hog")
+    for result in results:
+        result["as_of"] = as_of.isoformat()
+    conclusions = """
+
+### Interpretation and limitations
+
+The corrected decay-to-zero fits are 3.2y (new), 3.0y (settled), and 4.1y
+(long); the with-baseline fits are 3.2y, 2.7y, and 2.5y respectively. The
+held-out Brier scores are effectively tied for new and settled; with-baseline
+is slightly better for long (0.2032 vs 0.2047). The fits do not give a
+consistent tenure ordering: long has the longest decay-to-zero estimate but
+the shortest with-baseline estimate. These results do not establish that
+longer-tenure facts last longer.
+
+Relative to the previously committed results, fitted half-lives (decay to
+zero / with baseline) changed as follows:
+
+| Group | Previous | Corrected |
+|---|---|---|
+| All snapshots | 3.8y / 2.3y | 3.3y / 2.8y |
+| New | 3.7y / 2.6y | 3.2y / 3.2y |
+| Settled | 3.5y / 2.2y | 3.0y / 2.7y |
+| Long | 4.5y / 2.4y | 4.1y / 2.5y |
+
+Each country-snapshot contributes observations at up to 41 lags. Those
+observations are correlated, so the effective sample is far smaller than the
+observation counts shown above; no confidence interval is given. A later date
+with zero or multiple covering statements is counted as not still correct,
+whereas a baseline date with zero or multiple covering statements is excluded.
+This asymmetric coverage rule can bias the measured decay.
+
+Lags after the data as-of date are excluded rather than treating open-ended
+statements as continuing indefinitely. The cache file's modification time is
+the as-of date recorded in the JSON results.
+"""
+    fidcal.write_results(results, "wikidata_hog", extra_markdown=conclusions)
 
 
 if __name__ == "__main__":
