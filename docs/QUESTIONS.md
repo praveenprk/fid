@@ -195,3 +195,21 @@ Recommend: A, because it keeps the runner offline and measures the install
            path reproducibly.
 Raised by: the newcomer-test task (#99)
 Status   : ANSWERED (governor, 2026-11-28): offline approach; no networked run. The report states the registry facts as given and lists what an offline test cannot show
+
+### Q-011
+Scenario : A calibrator has per-entity checks and applies the draft's
+           first-70% fit and remainder-score rule. “70%” does not state
+           whether it means a fraction of checks or a fraction of the
+           elapsed time span. Nor does the draft say whether written
+           curves are refit on all checks after held-out scoring.
+Options  : A — Take 70% of checks in measured-time order, use the first
+               subset for fitting, and write those fitted parameters.
+           B — Take the first 70% of the elapsed measured-time span for
+               fitting, and write those fitted parameters.
+           C — Split by measured-time span, use it only to decide whether
+               to retain entity curves, then refit retained curves on all
+               checks before writing them.
+Recommend: C, because it preserves a forward-in-time held-out test while
+           using all available evidence for the written estimates.
+Raised by: #14, per-entity section clarification
+Status   : ANSWERED (governor, 2026-12-05, review on PR #141): C, as recommended

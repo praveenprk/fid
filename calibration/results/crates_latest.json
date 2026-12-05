@@ -1,0 +1,792 @@
+[
+  {
+    "experiment": "crates.io latest version \u2014 all snapshots",
+    "fact": "the latest version of crate X is Y",
+    "truth": "Y is still the highest stable, unyanked version on crates.io",
+    "entities": 970,
+    "observations": 891514,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 68578
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9893697687304966,
+        "n": 68578
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9672343900376213,
+        "n": 68578
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.9291172096007466,
+        "n": 68578
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.8708769576248943,
+        "n": 68578
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.7704657470325761,
+        "n": 68578
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.6341246463880544,
+        "n": 68578
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.5423896876549331,
+        "n": 68578
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.3741870570736971,
+        "n": 68578
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.28622881973810843,
+        "n": 68578
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.23207150981364286,
+        "n": 68578
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.16954416868383446,
+        "n": 68578
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.1323602321444195,
+        "n": 68578
+      }
+    ],
+    "empirical_half_life_s": 9843847.490247076,
+    "empirical_half_life": "114d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 11497829.00505411,
+      "half_life": "133d"
+    },
+    "shape_error": 0.11194967167469308,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.18,
+      "half_life_s": 6694899.365936166,
+      "half_life": "77d"
+    },
+    "shape_error_with_baseline": 0.048836065786761446,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.13954402157800405,
+      "fitted_half_life_with_baseline": 0.1353710290790012,
+      "constant_base_rate": 0.23806076020955505
+    },
+    "reliability_test": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.03889998227967916,
+        "actual": 0.15534709745825112,
+        "n": 67906
+      },
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.1469748278339671,
+        "actual": 0.23411775100874738,
+        "n": 33953
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.23706194241702747,
+        "actual": 0.28783907165788003,
+        "n": 33953
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.3843812928128001,
+        "actual": 0.3751067652342945,
+        "n": 33953
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6199849133751564,
+        "actual": 0.5431626071333903,
+        "n": 33953
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7258166150896175,
+        "actual": 0.6351426972579742,
+        "n": 33953
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8541894749799934,
+        "actual": 0.7723912467234118,
+        "n": 33953
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9744219178509412,
+        "actual": 0.9525520572556181,
+        "n": 169765
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.1741452730631606,
+        "actual": 0.15534709745825112,
+        "n": 67906
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.22486549687912644,
+        "actual": 0.2609784113333137,
+        "n": 67906
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.3390229232925968,
+        "actual": 0.3751067652342945,
+        "n": 33953
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5445517672269821,
+        "actual": 0.5431626071333903,
+        "n": 33953
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6568944087946043,
+        "actual": 0.6351426972579742,
+        "n": 33953
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8084915521376187,
+        "actual": 0.7723912467234118,
+        "n": 33953
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.96527497011549,
+        "actual": 0.9525520572556181,
+        "n": 169765
+      }
+    ]
+  },
+  {
+    "experiment": "crates.io latest version \u2014 latest released in the 30 days before",
+    "fact": "the latest version of crate X is Y",
+    "truth": "Y is still the highest stable, unyanked version on crates.io",
+    "entities": 969,
+    "observations": 215761,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 16597
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9758390070494668,
+        "n": 16597
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9290835693197566,
+        "n": 16597
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.855335301560523,
+        "n": 16597
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.7488702777610412,
+        "n": 16597
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.5916731939507139,
+        "n": 16597
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.4185093691631018,
+        "n": 16597
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.31867204916551184,
+        "n": 16597
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.16539133578357534,
+        "n": 16597
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.1063445200939929,
+        "n": 16597
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.07284448996806651,
+        "n": 16597
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.04542989696933181,
+        "n": 16597
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.03060794119419172,
+        "n": 16597
+      }
+    ],
+    "empirical_half_life_s": 4009949.060542797,
+    "empirical_half_life": "46d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 4305634.750426142,
+      "half_life": "50d"
+    },
+    "shape_error": 0.08584961611468066,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.08,
+      "half_life_s": 3487175.649596582,
+      "half_life": "40d"
+    },
+    "shape_error_with_baseline": 0.054514325324655055,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.11506132391295328,
+      "fitted_half_life_with_baseline": 0.11347118537308357,
+      "constant_base_rate": 0.2497643286950955
+    },
+    "reliability_test": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.020669108347279374,
+        "actual": 0.0841421568627451,
+        "n": 40800
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.27629415626988746,
+        "actual": 0.31948529411764703,
+        "n": 8160
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4222161832551959,
+        "actual": 0.4213235294117647,
+        "n": 8160
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.654390256052525,
+        "actual": 0.5986519607843137,
+        "n": 8160
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8204595689924012,
+        "actual": 0.7564950980392157,
+        "n": 8160
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9625595004285474,
+        "actual": 0.9435049019607843,
+        "n": 32640
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.08231800232785326,
+        "actual": 0.06357230392156862,
+        "n": 32640
+      },
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.11819497550545019,
+        "actual": 0.16642156862745097,
+        "n": 8160
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.2674550011736528,
+        "actual": 0.31948529411764703,
+        "n": 8160
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.3967110586735973,
+        "actual": 0.4213235294117647,
+        "n": 8160
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6245297736113992,
+        "actual": 0.5986519607843137,
+        "n": 8160
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8471531817349153,
+        "actual": 0.8094975490196078,
+        "n": 16320
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9790168322064475,
+        "actual": 0.9705065359477124,
+        "n": 24480
+      }
+    ]
+  },
+  {
+    "experiment": "crates.io latest version \u2014 latest is 30 days to 1 year old",
+    "fact": "the latest version of crate X is Y",
+    "truth": "Y is still the highest stable, unyanked version on crates.io",
+    "entities": 966,
+    "observations": 513318,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 39486
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9923010687332219,
+        "n": 39486
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9747252190649851,
+        "n": 39486
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.9424606189535532,
+        "n": 39486
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.8905688091981968,
+        "n": 39486
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.7924834118421719,
+        "n": 39486
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.6464316466595755,
+        "n": 39486
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.5441928784885782,
+        "n": 39486
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.35541710986172315,
+        "n": 39486
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.25636934609735096,
+        "n": 39486
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.19827280555133464,
+        "n": 39486
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.13308514410170694,
+        "n": 39486
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.09768019044724713,
+        "n": 39486
+      }
+    ],
+    "empirical_half_life_s": 9703007.459082372,
+    "empirical_half_life": "112d",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 10791628.37291026,
+      "half_life": "125d"
+    },
+    "shape_error": 0.085303539834473,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.13,
+      "half_life_s": 7550472.514240486,
+      "half_life": "87d"
+    },
+    "shape_error_with_baseline": 0.03497992175605141,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.12622507395217414,
+      "fitted_half_life_with_baseline": 0.12397307061634827,
+      "constant_base_rate": 0.23970230364273928
+    },
+    "reliability_test": [
+      {
+        "bin": "0.0\u20130.1",
+        "predicted": 0.03334835338516754,
+        "actual": 0.11856982784964856,
+        "n": 39268
+      },
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.13378363367233528,
+        "actual": 0.1956809615972293,
+        "n": 19634
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.22090415598571583,
+        "actual": 0.2529285932565957,
+        "n": 19634
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.36677371315275725,
+        "actual": 0.3519914434144851,
+        "n": 19634
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6056184550959104,
+        "actual": 0.5431394519710706,
+        "n": 19634
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7144989504566154,
+        "actual": 0.6457166140368749,
+        "n": 19634
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8476127987436193,
+        "actual": 0.7920953448100234,
+        "n": 19634
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9732021809953382,
+        "actual": 0.9601100132423347,
+        "n": 98170
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.1\u20130.2",
+        "predicted": 0.15118694912679986,
+        "actual": 0.14427353909884214,
+        "n": 58902
+      },
+      {
+        "bin": "0.2\u20130.3",
+        "predicted": 0.23061386495169223,
+        "actual": 0.2529285932565957,
+        "n": 19634
+      },
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.33759860961071303,
+        "actual": 0.3519914434144851,
+        "n": 19634
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.554983282449228,
+        "actual": 0.5431394519710706,
+        "n": 19634
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6682052309850997,
+        "actual": 0.6457166140368749,
+        "n": 19634
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8169785621631472,
+        "actual": 0.7920953448100234,
+        "n": 19634
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9670845829286441,
+        "actual": 0.9601100132423347,
+        "n": 98170
+      }
+    ]
+  },
+  {
+    "experiment": "crates.io latest version \u2014 no new latest version for over a year",
+    "fact": "the latest version of crate X is Y",
+    "truth": "Y is still the highest stable, unyanked version on crates.io",
+    "entities": 591,
+    "observations": 162435,
+    "curve": [
+      {
+        "lag_s": 0,
+        "lag": "0s",
+        "still_correct": 1.0,
+        "n": 12495
+      },
+      {
+        "lag_s": 86400,
+        "lag": "1.0d",
+        "still_correct": 0.9980792316926771,
+        "n": 12495
+      },
+      {
+        "lag_s": 259200,
+        "lag": "3.0d",
+        "still_correct": 0.9942376950780312,
+        "n": 12495
+      },
+      {
+        "lag_s": 604800,
+        "lag": "7.0d",
+        "still_correct": 0.984953981592637,
+        "n": 12495
+      },
+      {
+        "lag_s": 1209600,
+        "lag": "14d",
+        "still_correct": 0.9707082833133254,
+        "n": 12495
+      },
+      {
+        "lag_s": 2592000,
+        "lag": "30d",
+        "still_correct": 0.938375350140056,
+        "n": 12495
+      },
+      {
+        "lag_s": 5270400,
+        "lag": "61d",
+        "still_correct": 0.8816326530612245,
+        "n": 12495
+      },
+      {
+        "lag_s": 7862400,
+        "lag": "91d",
+        "still_correct": 0.8338535414165666,
+        "n": 12495
+      },
+      {
+        "lag_s": 15724800,
+        "lag": "182d",
+        "still_correct": 0.710844337735094,
+        "n": 12495
+      },
+      {
+        "lag_s": 23673600,
+        "lag": "274d",
+        "still_correct": 0.6195278111244498,
+        "n": 12495
+      },
+      {
+        "lag_s": 31536000,
+        "lag": "365d",
+        "still_correct": 0.5503801520608244,
+        "n": 12495
+      },
+      {
+        "lag_s": 47347200,
+        "lag": "1.5y",
+        "still_correct": 0.44961984793917564,
+        "n": 12495
+      },
+      {
+        "lag_s": 63072000,
+        "lag": "2.0y",
+        "still_correct": 0.3771108443377351,
+        "n": 12495
+      }
+    ],
+    "empirical_half_life_s": 39441600.0,
+    "empirical_half_life": "1.2y",
+    "fitted": {
+      "s0": 1.0,
+      "half_life_s": 38315562.95859295,
+      "half_life": "1.2y"
+    },
+    "shape_error": 0.057612495967560684,
+    "fitted_with_baseline": {
+      "s0": 1.0,
+      "baseline": 0.3,
+      "half_life_s": 20740922.416500386,
+      "half_life": "240d"
+    },
+    "shape_error_with_baseline": 0.007940746751131156,
+    "guess": null,
+    "brier_test": {
+      "fitted_half_life": 0.11674023511429209,
+      "fitted_half_life_with_baseline": 0.11616396860569403,
+      "constant_base_rate": 0.15991457328254197
+    },
+    "reliability_test": [
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.30014045769253234,
+        "actual": 0.39032310440006496,
+        "n": 6159
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4051682526552349,
+        "actual": 0.4667965578827732,
+        "n": 6159
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5478507622450958,
+        "actual": 0.5705471667478487,
+        "n": 6159
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6365282811118724,
+        "actual": 0.6395518753044326,
+        "n": 6159
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7407798012938774,
+        "actual": 0.7252800779347297,
+        "n": 6159
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8606856576554982,
+        "actual": 0.8395843481084592,
+        "n": 6159
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9735995819362252,
+        "actual": 0.9677823394335815,
+        "n": 43113
+      }
+    ],
+    "reliability_test_with_baseline": [
+      {
+        "bin": "0.3\u20130.4",
+        "predicted": 0.36886984910330023,
+        "actual": 0.39032310440006496,
+        "n": 6159
+      },
+      {
+        "bin": "0.4\u20130.5",
+        "predicted": 0.4264093633714584,
+        "actual": 0.4667965578827732,
+        "n": 6159
+      },
+      {
+        "bin": "0.5\u20130.6",
+        "predicted": 0.5266381052648605,
+        "actual": 0.5705471667478487,
+        "n": 6159
+      },
+      {
+        "bin": "0.6\u20130.7",
+        "predicted": 0.6012083674866977,
+        "actual": 0.6395518753044326,
+        "n": 6159
+      },
+      {
+        "bin": "0.7\u20130.8",
+        "predicted": 0.7005113569869489,
+        "actual": 0.7252800779347297,
+        "n": 6159
+      },
+      {
+        "bin": "0.8\u20130.9",
+        "predicted": 0.8553849131722043,
+        "actual": 0.8621529469069654,
+        "n": 12318
+      },
+      {
+        "bin": "0.9\u20131.0",
+        "predicted": 0.9810118129059858,
+        "actual": 0.9816258050549331,
+        "n": 36954
+      }
+    ]
+  }
+]
