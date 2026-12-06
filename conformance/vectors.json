@@ -5878,6 +5878,7 @@
  "entity_lookup": [
   {
    "name": "valid entity row resolves and scales the clocks",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -5916,6 +5917,7 @@
   },
   {
    "name": "zero speed fails closed",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -5941,6 +5943,7 @@
   },
   {
    "name": "negative speed fails closed",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -5966,6 +5969,7 @@
   },
   {
    "name": "baseline below zero fails closed",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -5991,6 +5995,7 @@
   },
   {
    "name": "baseline above one fails closed",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -6016,6 +6021,7 @@
   },
   {
    "name": "baseline with wrong type fails type check",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -6041,6 +6047,7 @@
   },
   {
    "name": "speed with wrong type fails type check",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -6066,6 +6073,7 @@
   },
   {
    "name": "entity row naming an unknown state fails closed",
+   "state": "not-a-state",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,
@@ -6091,6 +6099,7 @@
   },
   {
    "name": "no entity row uses the state curve and warns",
+   "state": "underway",
    "state_curve": {
     "baseline": 0.1,
     "half_life_seconds": 6912000.0,

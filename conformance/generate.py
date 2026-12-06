@@ -1878,6 +1878,7 @@ def entity_lookup_cases():
         if row is None:
             return {
                 "name": name,
+                "state": state,
                 "state_curve": state_curve,
                 "entity": "vessel-42",
                 "resolved_curve": state_curve,
@@ -1899,6 +1900,7 @@ def entity_lookup_cases():
         else:
             return {
                 "name": name,
+                "state": state,
                 "state_curve": state_curve,
                 "entity_row": {"baseline": baseline, "speed": speed},
                 "resolved_curve": {
@@ -1914,6 +1916,7 @@ def entity_lookup_cases():
             }
         return {
             "name": name,
+            "state": state,
             "state_curve": state_curve,
             "entity_row": {"baseline": baseline, "speed": speed},
             "error": error,
