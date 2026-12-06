@@ -213,3 +213,39 @@ Recommend: C, because it preserves a forward-in-time held-out test while
            using all available evidence for the written estimates.
 Raised by: #14, per-entity section clarification
 Status   : ANSWERED (governor, 2026-12-05, review on PR #141): C, as recommended
+
+### Q-012
+Scenario : A contributor implements the per-entity lookup in another
+           language. The draft says the lookup must fail closed on an
+           unusable baseline or a non-positive speed, and must warn and
+           name the entity when no row exists. The draft does not say
+           what the messages say. The generated entity_lookup vectors
+           (conformance/generate.py, opened in #143) require the exact
+           strings "invalid baseline", "invalid speed", "speed must be
+           positive", "unknown state" and "no entity curve for
+           vessel-42; using state's curve", which no document in the
+           repository defines. The contributor's implementation fails
+           closed with different wording: conformant to the draft,
+           non-conformant to the vectors. Whichever option is taken, the
+           unknown-state case must keep a state name outside the
+           registry: the draft names `underway` and `moored` as real
+           states, so `not-a-state` is the right choice for that vector.
+Options  : A — Specify the text in the draft: the per-entity lookup
+               section names the exact error and warning wording, so the
+               vectors check a stated contract. The fixtures stay
+               specific and another implementation can match them.
+           B — Drop the text from the vectors: the entity_lookup vectors
+               assert only that the lookup failed, or warned and named
+               the entity, and the draft stays the only source of the
+               requirement. The exact strings become the implementation's
+               own choice.
+           C — Leave it as it is: the draft stays silent and the vectors
+               keep the exact strings, which means the vectors are
+               stricter than the contract they claim to check.
+Recommend: A, because AGENTS.md admits no behaviour the draft does not
+           specify, so a vector that fixes wording should fix wording the
+           draft states; A makes the draft normative about wording, which
+           it has so far avoided, and B keeps the draft authoritative but
+           makes the fixtures weaker.
+Raised by: this pull request (docs/questions-entity-lookup-errors)
+Status   : OPEN
