@@ -908,13 +908,24 @@ Where the reference implementation does not yet do what this document
 says. Each is tracked by an issue {{ISSUES}} and is fixed in code, with
 its test vectors first.
 
-Per-entity curves are specified in {{entity-curves}} but are not yet
-implemented (#14). Other requirements fid meets but no test vector yet
-proves are listed in `spec/gaps.json` and tracked in
-[#16](https://github.com/praveenprk/fid/issues/16).
+Per-entity curves are specified in {{entity-curves}}. Expected-output
+vectors cover entity-curve lookup: resolving a state's entry by type,
+state and entity from the per-entity CSV, scaling `half_life_seconds` and
+`fast.half_life_seconds` by `speed` while leaving the other parameters
+unchanged (including echo period, strength, width and fade), and falling
+back to the state's curve with a warning that names the entity when no row
+exists. These vectors are expected-output fixtures, not executed
+implementation tests, and the reference implementation still has no
+entity-lookup code. The rest of {{entity-curves}} remains open: the
+per-entity model, estimation and shrinkage, the time-based held-out and
+refit rule, deterministic order, uncertainty, opt-in, per-entity CSV
+output, and the stamping flags.
 
-Per-entity curves are specified in {{entity-curves}}. Their acceptance
-tests are in {{acceptance}} ([#14](https://github.com/praveenprk/fid/issues/14)).
+The remaining requirements fid meets but no vector yet proves are listed
+in `spec/gaps.json` and tracked in
+[#16](https://github.com/praveenprk/fid/issues/16). The per-entity
+acceptance tests are in {{acceptance}}
+([#14](https://github.com/praveenprk/fid/issues/14)).
 
 # Decision Record {#decisions}
 
