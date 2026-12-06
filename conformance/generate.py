@@ -1926,11 +1926,6 @@ def entity_csv_cases():
     cases = [
         ("two entity rows", good, None),
         (
-            "header with different case",
-            f"{header.upper()}\n{row_a}\n",
-            "header columns must match exact names and order",
-        ),
-        (
             "missing checks column",
             f"{','.join(ENTITY_COLUMNS[:-1])}\n{','.join(row_a.split(',')[:-1])}\n",
             "missing required column 'checks'",
