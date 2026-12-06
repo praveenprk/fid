@@ -25,7 +25,7 @@
 | V-ENG-005-02 | ENG-STD-005 §1.4 | HIGH | RESOLVED (forward only) |
 | V-ENG-005-03 | ENG-STD-005 §2.6 | MEDIUM | RESOLVED |
 | V-ENG-006-01 | ENG-STD-006 §1 | HIGH | RESOLVED |
-| V-ENG-008-01 | ENG-STD-008 §2 (MUST checks) | HIGH (per item, ENG-DEC-013) | OPEN |
+| V-ENG-008-01 | ENG-STD-008 §2 (MUST checks) | HIGH (per item, ENG-DEC-013) | RESOLVED |
 | V-ENG-008-03 | ENG-STD-008 §2 (`docs`) | MEDIUM | RESOLVED |
 | V-ENG-008-02 | ENG-STD-008 §2 (`dependabot`) | HIGH (OpenSSF Scorecard) | RESOLVED |
 
@@ -100,7 +100,8 @@ Fix       : contributing, security, changelog: this change (with private vulnera
             signed, enforced (#30): the `check` job of .github/workflows/release.yml, which every publishing job needs,
             fails unless the tag is annotated and GitHub verifies its signature, so an unsigned tag publishes nothing.
 When      : contributing, security, changelog: this change. msrv, py_min: 2026-11-19. signed: next release.
-Status    : OPEN
+Status    : RESOLVED — 2026-11-25, 6b8c6ad (#32). contributing, security, changelog in #24 (5dbcf7b), msrv and
+            py_min in #25 (7ee0817), signed in #32 (6b8c6ad), the last item to close.
 Anchor    : ENG-DEC-011
 
 ### V-ENG-008-03
