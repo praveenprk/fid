@@ -9,6 +9,7 @@ fid and this file have to agree.
 """
 
 import copy
+import csv
 import hashlib
 import json
 import math
@@ -1860,6 +1861,121 @@ def ledger_cases():
     return out
 
 
+ENTITY_COLUMNS = [
+    "type",
+    "state",
+    "entity",
+    "baseline",
+    "speed",
+    "baseline_low",
+    "baseline_high",
+    "speed_low",
+    "speed_high",
+    "raw_baseline",
+    "raw_speed",
+    "checks",
+]
+
+
+def parse_entity_csv(text):
+    """Parse and validate the per-entity CSV columns and numeric values."""
+    try:
+        rows = list(csv.DictReader(text.splitlines(), strict=True))
+    except csv.Error as exc:
+        raise ValueError("malformed CSV") from exc
+    if not rows or rows[0] is None:
+        raise ValueError("missing header or rows")
+    columns = list(rows[0])
+    if columns != ENTITY_COLUMNS:
+        if [column.lower() for column in columns] == ENTITY_COLUMNS:
+            raise ValueError("header columns must match exact names and order")
+        missing = [column for column in ENTITY_COLUMNS if column not in columns]
+        if missing:
+            raise ValueError(f"missing required column '{missing[0]}'")
+        extra = [column for column in columns if column not in ENTITY_COLUMNS]
+        if extra:
+            raise ValueError(f"unknown column '{extra[0]}'")
+        raise ValueError("header columns must match exact names and order")
+    parsed = []
+    for row in rows:
+        if None in row:
+            raise ValueError("row has extra fields")
+        item = dict(row)
+        try:
+            for field in ENTITY_COLUMNS[3:11]:
+                item[field] = float(item[field])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"non-numeric value in {field}") from exc
+        try:
+            item["checks"] = int(item["checks"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError("non-numeric value in checks") from exc
+        if item["speed"] <= 0:
+            raise ValueError("speed must be positive")
+        if not 0 <= item["baseline"] <= 1:
+            raise ValueError("baseline must be in [0, 1]")
+        parsed.append(item)
+    return parsed
+
+
+def entity_csv_cases():
+    header = ",".join(ENTITY_COLUMNS)
+    row_a = "weather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12"
+    row_b = "weather,moored,q2,0.1,0.8,0.05,0.15,0.6,1.0,0.12,0.9,8"
+    good = f"{header}\n{row_a}\n{row_b}\n"
+    cases = [
+        ("two entity rows", good, None),
+        (
+            "missing checks column",
+            f"{','.join(ENTITY_COLUMNS[:-1])}\n{','.join(row_a.split(',')[:-1])}\n",
+            "missing required column 'checks'",
+        ),
+        (
+            "extra unknown column",
+            f"{header},note\n{row_a},ignored\n",
+            "unknown column 'note'",
+        ),
+        (
+            "non-numeric baseline",
+            f"{header}\n{row_a.replace('0.2', 'invalid', 1)}\n",
+            "non-numeric value in baseline",
+        ),
+        (
+            "non-numeric speed",
+            f"{header}\n{row_a.replace('1.5', 'invalid', 1)}\n",
+            "non-numeric value in speed",
+        ),
+        (
+            "non-positive speed",
+            f"{header}\n{row_a.replace('1.5', '0', 1)}\n",
+            "speed must be positive",
+        ),
+        (
+            "baseline outside unit interval",
+            f"{header}\n{row_a.replace('0.2', '1.1', 1)}\n",
+            "baseline must be in [0, 1]",
+        ),
+        (
+            "unterminated quoted field",
+            f'{header}\n"weather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12\n',
+            "malformed CSV",
+        ),
+    ]
+    out = []
+    for name, text, error in cases:
+        case = {"name": name, "csv": text}
+        try:
+            case["rows"] = parse_entity_csv(text)
+        except ValueError as exc:
+            case["error"] = str(exc)
+        else:
+            assert error is None, name
+        if error is not None:
+            assert case["error"] == error, name
+        out.append(case)
+    return out
+
+
 # ── example ledger ───────────────────────────────────────────────────────
 
 LEDGER_TRUTH = {"s0": 0.95, "baseline": 0.30, "half_life_days": 30.0}
@@ -2406,6 +2522,7 @@ GROUP_SECTIONS = {
     "bounded_scoring": ["security"],
     "envelope": ["structure", "envelope-fields", "timestamps", "check", "expiry"],
     "ledger_csv": ["ledger"],
+    "entity_csv": ["entity-curves"],
     "registry": ["half-life-registry"],
 }
 
@@ -2602,6 +2719,7 @@ def main():
         "bounded_scoring": bounded_scoring_cases(),
         "envelope": envelope_cases(),
         "ledger_csv": ledger_cases(),
+        "entity_csv": entity_csv_cases(),
         "registry": registry_cases(),
         "ledger_example": {
             "file": "conformance/ledger-example.csv",

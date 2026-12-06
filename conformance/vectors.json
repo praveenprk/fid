@@ -5875,6 +5875,101 @@
    ]
   }
  ],
+ "entity_csv": [
+  {
+   "name": "two entity rows",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\nweather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12\nweather,moored,q2,0.1,0.8,0.05,0.15,0.6,1.0,0.12,0.9,8\n",
+   "rows": [
+    {
+     "type": "weather",
+     "state": "underway",
+     "entity": "q1",
+     "baseline": 0.2,
+     "speed": 1.5,
+     "baseline_low": 0.1,
+     "baseline_high": 0.3,
+     "speed_low": 1.2,
+     "speed_high": 1.8,
+     "raw_baseline": 0.18,
+     "raw_speed": 1.4,
+     "checks": 12
+    },
+    {
+     "type": "weather",
+     "state": "moored",
+     "entity": "q2",
+     "baseline": 0.1,
+     "speed": 0.8,
+     "baseline_low": 0.05,
+     "baseline_high": 0.15,
+     "speed_low": 0.6,
+     "speed_high": 1.0,
+     "raw_baseline": 0.12,
+     "raw_speed": 0.9,
+     "checks": 8
+    }
+   ],
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "missing checks column",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed\nweather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4\n",
+   "error": "missing required column 'checks'",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "extra unknown column",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks,note\nweather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12,ignored\n",
+   "error": "unknown column 'note'",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "non-numeric baseline",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\nweather,underway,q1,invalid,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12\n",
+   "error": "non-numeric value in baseline",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "non-numeric speed",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\nweather,underway,q1,0.2,invalid,0.1,0.3,1.2,1.8,0.18,1.4,12\n",
+   "error": "non-numeric value in speed",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "non-positive speed",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\nweather,underway,q1,0.2,0,0.1,0.3,1.2,1.8,0.18,1.4,12\n",
+   "error": "speed must be positive",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "baseline outside unit interval",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\nweather,underway,q1,1.1,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12\n",
+   "error": "baseline must be in [0, 1]",
+   "sections": [
+    "entity-curves"
+   ]
+  },
+  {
+   "name": "unterminated quoted field",
+   "csv": "type,state,entity,baseline,speed,baseline_low,baseline_high,speed_low,speed_high,raw_baseline,raw_speed,checks\n\"weather,underway,q1,0.2,1.5,0.1,0.3,1.2,1.8,0.18,1.4,12\n",
+   "error": "malformed CSV",
+   "sections": [
+    "entity-curves"
+   ]
+  }
+ ],
  "registry": [
   {
    "registry": "{\"plain\": \"1y\", \"typed\": {\"half_life\": \"2.9h\", \"baseline\": 0.73}, \"shaped\": {\"half_life\": \"1h\", \"shape\": 2.0, \"baseline\": 0.2, \"source_fidelity\": 0.9, \"states\": {\"bare\": \"30m\", \"full\": {\"half_life\": \"10m\", \"baseline\": 0.05, \"shape\": 3.0}}}, \"stateful\": {\"states\": {\"a\": \"1d\", \"b\": {\"half_life\": \"2d\", \"fast\": {\"share\": 0.3, \"half_life\": \"1d\"}}}}}",
